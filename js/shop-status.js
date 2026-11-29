@@ -1,5 +1,5 @@
 function shopStatus() {
-    const now = new Date();
+    const now = nowWIB();
     const day = now.getDay();
     const hour = now.getHours();
     const openTime = Number(shop.openTime.slice(0, 2));
@@ -21,7 +21,7 @@ function shopStatus() {
         };
     if (day === 5 || day === 6 || day === 0)
         return {
-            isOpen: false, message: "Buka lagi senin pukul " + shop.openTime
+            isOpen: false, message: "Buka lagi Senin pukul " + shop.openTime
         };
     return { 
         isOpen: false, message: "Buka lagi besok pukul " + shop.openTime

@@ -15,7 +15,8 @@ function renderCatalog() {
         let results = [];
         for (let i = 0; i < products.length; i++) {
             const p = products[i];
-            const matchesName = p.name.toLowerCase().includes(keyword.toLowerCase());
+            const text = (p.name + " " + (p.specs || []).join(" ")).toLowerCase();
+            const matchesName = text.includes(keyword.toLowerCase().trim());
             const matchesCategory = selectedCategory === "Semua" || p.category === selectedCategory;
             if (matchesName && matchesCategory) results.push(p);
         }
