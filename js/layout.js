@@ -21,6 +21,7 @@ function renderLayout(page) {
             "<nav>" +
                 '<a href="index.html"' + (page === "home" ? ' class="active"' : "") + ">Beranda</a>" +
                 '<a href="catalog.html"' + (page === "catalog" ? ' class="active"' : "") + ">Katalog</a>" +
+                '<a href="index.html#lokasi">Lokasi</a>' +
             "</nav>" +
         "</div>";
 
@@ -35,7 +36,9 @@ function renderLayout(page) {
                 '<a href="index.html">Beranda</a><a href="catalog.html">Katalog produk</a>' +
                 '<a href="' + whatsappLink("") + '" target="_blank" rel="noopener">WhatsApp penjaga</a>' +
             "</div>" +
-            "<div><h4>Jam buka</h4><p>Senin–Jumat<br>" + shop.openTime + "–" + shop.closeTime + "</p></div>" +
+            "<div><h4>Lokasi &amp; jam buka</h4><p>" + escapeHtml(shop.building) + "<br>" + escapeHtml(shop.spot) + "</p>" +
+                "<p>Senin–Jumat<br>" + shop.openTime + "–" + shop.closeTime + "</p>" +
+                '<a href="' + mapsLink() + '" target="_blank" rel="noopener">Buka di Google Maps</a></div>' +
         "</div>" +
-        '<div class="footer-bottom">© 2026 TIFood. Semua hak dilindungi.</div>';
+        '<div class="footer-bottom">© ' + new Date().getFullYear() + ' TIFood. Semua hak dilindungi.</div>';
 }
