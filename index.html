@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda-TIFood</title>
+    <title>Beranda · TIFood</title>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="description" content="TIFood, stan jajanan kampus: snack, makanan, dan minuman. Cek harga, jadwal piket, dan status buka stan di sini.">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,23 +32,32 @@
             <section class="section">
                 <div class="section-title"><h2>Cara beli di TIFood</h2></div>
                 <div class="steps">
-                    <div><div class="num">1</div><h3>Pilih di katalog</h3><p>Cari snack, makanan, atau minuman yang kamu mau.</p></div>
-                    <div><div class="num">2</div><h3>Datang ke stan</h3><p>Kunjungi stan TIFood saat jam buka dan sebutkan pesananmu.</p></div>
-                    <div><div class="num">3</div><h3>Bayar dan nikmati</h3><p>Bayar di tempat. Mau tanya stok dulu? Chat penjaga lewat WhatsApp.</p></div>
+                    <a class="step" href="catalog.html">
+                        <div class="num">1</div>
+                        <h3>Pilih di katalog</h3>
+                        <p>Cari snack, makanan, atau minuman yang kamu mau.</p>
+                        <span class="step-go">Buka katalog <i>→</i></span>
+                    </a>
+                    <a class="step" href="#lokasi">
+                        <div class="num">2</div>
+                        <h3>Datang ke stan</h3>
+                        <p>Stan ada di <b id="step-place">Gedung TI Polije lantai 1, dekat pintu masuk</b>. Sebutkan pesananmu ke penjaga.</p>
+                        <span class="step-go">Lihat lokasi <i>→</i></span>
+                    </a>
+                    <a class="step" id="step-whatsapp" target="_blank" rel="noopener">
+                        <div class="num">3</div>
+                        <h3>Bayar dan nikmati</h3>
+                        <p>Bayar di tempat. Mau tanya stok dulu? Chat penjaga lewat WhatsApp.</p>
+                        <span class="step-go">Chat penjaga <i>→</i></span>
+                    </a>
                 </div>
             </section>
 
-            <section class="section panel panel-mint">
-                <div class="section-title"><h2>Jadwal piket Sekret &amp; POTI</h2></div>
-                <div class="table-box"><div class="table-scroll">
-                    <table class="schedule">
-                        <colgroup><col class="hour-col"><col><col><col><col><col></colgroup>
-                        <thead><tr><th>Jam</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th></tr></thead>
-                        <tbody id="schedule-body"></tbody>
-                    </table>
-                </div></div>
+            <section class="section" id="lokasi">
+                <div class="section-title"><h2>Lokasi stan</h2></div>
+                <div class="location" id="location"></div>
             </section>
-      
+
             <section class="cta">
                 <div>
                     <h2>Ada yang mau ditanyakan?</h2>
@@ -56,6 +66,22 @@
             </section>
         </div>
     </main>
+
+    <dialog class="modal" id="schedule-dialog" aria-labelledby="schedule-title">
+        <div class="modal-head">
+            <h2 id="schedule-title">Jadwal piket TIFood</h2>
+            <button class="dialog-close" type="button" aria-label="Tutup">✕</button>
+        </div>
+        <div class="schedule-place" id="schedule-place"></div>
+        <div class="table-box"><div class="table-scroll">
+            <table class="schedule">
+                <colgroup><col class="hour-col"><col><col><col><col><col></colgroup>
+                <thead><tr><th>Jam</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th></tr></thead>
+                <tbody id="schedule-body"></tbody>
+            </table>
+        </div></div>
+        <p class="modal-note">Baris berwarna = jam sekarang · Kolom oranye = hari ini</p>
+    </dialog>
 
     <footer class="footer" id="footer"></footer>
 
