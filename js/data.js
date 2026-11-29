@@ -2,8 +2,26 @@ const shop = {
     openTime : "08.00",
     closeTime : "16.00",
     isClosed : false,
-    whatsapp : "628123456789"
+    whatsapp : "6281331456012",
+
+    // Lokasi stan
+    building : "Gedung TI Polije",
+    spot     : "Lantai 1, dekat pintu masuk",
+    manager  : "POTI",
+    address  : "Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
+    mapsQuery : "Jurusan Teknologi Informasi Politeknik Negeri Jember",
+    mapsUrl   : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A"
 };
+
+// Kalimat ajakan di pita berjalan (di antara kalimat ini akan diselipkan produk)
+const tickerMessages = [
+    "Lapar habis praktikum? Mampir ke TIFood, yuk! 🍜",
+    "📍 Gedung TI lantai 1, dekat pintu masuk",
+    "Snack mulai Rp 500, kantong mahasiswa aman 💸",
+    "☕ Ngopi dulu sebelum kelas siang",
+    "⏰ Buka Senin–Jumat, 08.00–16.00",
+    "💬 Mau tanya stok? Chat penjaga via WhatsApp"
+];
 
 const social = {
     instagram : "https://www.instagram.com/hmjti_polije",
@@ -55,7 +73,7 @@ const products = [
     { name: "Pilus",                category: "Snack", price: 500,  image: "img/pilus.png", emoji: "🥜", specs: ["Snack pilus kacang", "Kemasan kecil", "Renyah dan gurih"] },
     { name: "Biskuat Bolu",         category: "Snack", price: 2500, image: "img/biskuat-bolu.png", emoji: "🍞", specs: ["Bolu biskuit isi krim", "Kemasan satuan", "Lembut dan manis"] },
     { name: "Mie Kremez",           category: "Snack", price: 1500, image: "img/mie-kremez.png", emoji: "🍜", specs: ["Snack mie remas", "Kemasan kecil", "Renyah dan gurih"] },
-    { name: "Sosis",                category: "Snack", price: 2000, image: "img/sosis.png", emoji: "🌭", specs: ["Snack sosis kemasan", "Kemasan satuan", "Gurih dan praktis"] },
+    { name: "Sosis Kemasan",        category: "Snack", price: 2000, image: "img/sosis.png", emoji: "🌭", specs: ["Snack sosis kemasan", "Kemasan satuan", "Gurih dan praktis"] },
     { name: "Kalpa",                category: "Snack", price: 3000, image: "img/kalpa.png", emoji: "🧇", specs: ["Wafer cokelat dengan taburan kelapa", "Kemasan satuan", "Renyah dan manis"] },
     { name: "Chocolatos Kecil",     category: "Snack", price: 500,  image: "img/chocolatos-kecil.png", emoji: "🍫", specs: ["Wafer stik berlapis cokelat", "Kemasan ukuran kecil", "Renyah dan manis"] },
     { name: "Wafello",              category: "Snack", price: 1000, image: "img/wafello.png", emoji: "🧇", specs: ["Wafer krim kemasan", "Kemasan kecil", "Renyah dan manis"] },
@@ -75,7 +93,7 @@ const products = [
     { name: "Tahu Kocek",           category: "Makanan", price: 6000,  image: "img/tahu-kocek.png", emoji: "🧆", specs: ["Tahu goreng dengan bumbu kocok", "Disajikan hangat", "Cocok untuk camilan berat"] },
     { name: "Tahu Krispi",          category: "Makanan", price: 6000,  image: "img/tahu-krispi.png", emoji: "🧆", specs: ["Tahu goreng tepung", "Renyah di luar, lembut di dalam", "Cocok untuk camilan"] },
     { name: "Onigiri",              category: "Makanan", price: 11000, image: "img/onigiri.png", emoji: "🍙", specs: ["Nasi kepal isi lauk, dibungkus nori", "Satu porsi mengenyangkan", "Praktis untuk makan siang"] },
-    { name: "Sosis",                category: "Makanan", price: 6000,  image: "img/sosis-bakar.png", emoji: "🌭", specs: ["Sosis goreng/bakar", "Disajikan hangat", "Cocok untuk camilan"] },
+    { name: "Sosis Bakar",          category: "Makanan", price: 6000,  image: "img/sosis-bakar.png", emoji: "🌭", specs: ["Sosis goreng/bakar", "Disajikan hangat", "Cocok untuk camilan"] },
     { name: "Tela Tela",            category: "Makanan", price: 6000,  image: "img/tela-tela.png", emoji: "🍠", specs: ["Camilan olahan ubi/singkong", "Disajikan hangat", "Cocok untuk camilan"] },
     { name: "Dimsum",               category: "Makanan", price: 7000,  image: "img/dimsum.png", emoji: "🥟", specs: ["Dimsum kukus", "Disajikan hangat", "Cocok untuk camilan berat"] },
     { name: "Buah Potong",          category: "Makanan", price: 6000,  image: "img/buah-potong.png", emoji: "🍉", specs: ["Buah segar potong", "Disajikan dingin", "Pilihan camilan sehat"] },
@@ -87,16 +105,16 @@ const products = [
     { name: "Klepon",               category: "Makanan", price: 2000,  image: "img/klepon.png", emoji: "🍡", specs: ["Jajanan pasar bola ketan isi gula merah", "Taburan kelapa parut", "Manis dan kenyal"] },
 
     // ----- Minuman -----
-    { name: "Le Mineral",           category: "Minuman", price: 3000, image: "img/lemineral.png", emoji: "☕", specs: ["Air minum dalam kemasan", "Menyegarkan dan praktis dibawa", "Ukuran kemasan belum diketahui"] },
+    { name: "Le Mineral",           category: "Minuman", price: 3000, image: "img/lemineral.png", emoji: "☕", specs: ["Air minum dalam kemasan", "Menyegarkan dan praktis dibawa"] },   // TODO: tambahkan ukuran botol, misal "Botol 600 ml"
     { name: "Isoplus",              category: "Minuman", price: 4000, image: "img/isoplus.png", emoji: "🍧", specs: ["Minuman isotonik dengan 7 ion dan vitamin C", "Kemasan botol 350 ml", "Menggantikan cairan tubuh yang hilang"] },
     { name: "Teh Pucuk",            category: "Minuman", price: 4000, image: "img/teh-pucuk.png", emoji: "🍧", specs: ["Teh melati siap minum dari pucuk daun teh pilihan dan ekstrak bunga melati", "Kemasan botol 500 ml", "Pilihan rasa: less sugar dan reguler"] },
     { name: "Teh Kotak",            category: "Minuman", price: 4000, image: "img/teh-kotak.png", emoji: "🍧", specs: ["Teh siap minum dalam kemasan kotak", "Ukuran 300 ml", "Tersedia beberapa varian rasa"] },
     { name: "Cimory UHT",           category: "Minuman", price: 7000, image: "img/cimory.png", emoji: "🍧", specs: ["Susu UHT kemasan kotak", "Ukuran 250 ml", "Banyak pilihan rasa"] },
     { name: "Milku",                category: "Minuman", price: 4000, image: "img/milku.png", emoji: "🍧", specs: ["Susu UHT dari susu sapi Belgia", "Botol PET 200 ml", "Rasa: Cokelat Premium, Stroberi, dan Marie Biskuit"] },
-    { name: "You C1000",            category: "Minuman", price: 8000, image: "img/youc1000.png", emoji: "🍧", specs: ["Minuman vitamin C 1.000 mg per botol", "Botol 140 ml", "Botol 140 ml"] },
+    { name: "You C1000",            category: "Minuman", price: 8000, image: "img/youc1000.png", emoji: "🍧", specs: ["Minuman vitamin C 1.000 mg per botol", "Botol 140 ml", "Paling segar diminum dingin"] },
     { name: "Fruit Tea",            category: "Minuman", price: 8000, image: "img/fruit-tea.png", emoji: "🍧", specs: ["Teh hitam rasa buah", "Kemasan botol PET 500 ml", "Rasa: Apel"] },
     { name: "Floridina",            category: "Minuman", price: 3000, image: "img/floridina.png", emoji: "🍧", specs: ["Minuman rasa jeruk dengan bulir buah", "Botol plastik 350 ml", "Rasa: Orange"] },
-    { name: "Nutriboost",           category: "Minuman", price: 7500, image: "img/nutribost.png", emoji: "🍧", specs: ["Minuman vitamin C 1.000 mg per botol", "Botol 140 ml", "Botol 140 ml"] },
+    { name: "Nutriboost",           category: "Minuman", price: 7500, image: "img/nutribost.png", emoji: "🍧", specs: ["Minuman susu dengan jus buah", "Kemasan botol", "Paling segar diminum dingin"] },   // TODO: cek ukuran & varian rasa
     { name: "Americano",            category: "Minuman", price: 10000, image: "img/americano.png", emoji: "🍧", specs: ["Kopi espresso yang dicampur air", "Rasa kopi pekat tanpa susu", "Bisa disajikan panas atau dingin"] },
 
     // ----- Makanan & minuman titipan di POTI -----
@@ -110,6 +128,10 @@ const products = [
     { name: "Basreng",              category: "Makanan", price: 5000,  image: "img/basreng.png", emoji: "🍢", specs: ["Bakso goreng (basreng) renyah", "Titipan POTI", "Rasa gurih pedas"] },
 ];
 
+for (let i = 0; i < products.length; i++) {
+    products[i].id = products[i].name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 const favoriteNames = ["Oreo Mini", "Onigiri", "You C1000", "Pop Mie Soto"];
 
 const homeBanners = [
@@ -117,6 +139,6 @@ const homeBanners = [
         button: "Lihat snack", link: "catalog.html?category=Snack", image: "img/banner-snack.png", color: "cat-snack" },
     { title: "Lapar saat jam kuliah?", text: "Nasi ayam, mie ayam, onigiri, dan Pop Mie hangat siap mengisi perut.",
         button: "Lihat makanan", link: "catalog.html?category=Makanan", image: "img/banner-makanan.png", color: "cat-makanan" },
-    { title: "Teman begadang tugas", text: "Americano dan Es untuk menemani kamu mengerjakan tugas.",
+    { title: "Ngantuk di kelas siang?", text: "Americano, teh, dan minuman dingin siap bikin melek lagi sampai jam pulang.",
         button: "Lihat minuman", link: "catalog.html?category=Minuman", image: "img/banner-minuman.png", color: "cat-minuman" },
 ];

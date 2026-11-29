@@ -1,7 +1,7 @@
 function renderDetail() {
     const container = document.getElementById("detail");
 
-    const id = Number(new URLSearchParams(location.search).get("id"));
+    const id = new URLSearchParams(location.search).get("id");
 
     let product = null;
     for (let i = 0; i < products.length; i++) {
@@ -46,9 +46,9 @@ function renderDetail() {
                 "<h2>Tentang produk ini</h2>" +
                 '<ul class="specs">' + specsHtml + "</ul>" +
                 '<a class="btn green" href="' + whatsappLink(whatsappMessage) + '" target="_blank" rel="noopener">Tanya stok via WhatsApp</a>' +
-                '<p class="buy-info">Bayar langsung di stan TIFood, Senin–Jumat ' + shop.openTime + "–" + shop.closeTime + ".</p>" +
+                '<p class="buy-info">Bayar langsung di stan TIFood, ' + escapeHtml(shop.building) + " " + escapeHtml(shop.spot.toLowerCase()) + ". Buka Senin–Jumat " + shop.openTime + "–" + shop.closeTime + ".</p>" +
             "</div>" +
         "</div>" +
-        '<section class="section"><div class="section-title"><h2>Produk serupa</h2><a href="catalog.html?category=' + product.category + '">Lihat semua ' + product.category + "</a></div>" +
+        '<section class="section"><div class="section-title"><h2>Produk serupa</h2><a href="catalog.html?category=' + encodeURIComponent(product.category) + '">Lihat semua ' + product.category + "</a></div>" +
         '<div class="card-grid">' + relatedHtml + "</div></section>";
 }

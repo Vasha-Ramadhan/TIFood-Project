@@ -1,3 +1,8 @@
+function nowWIB () {
+    const d = new Date();
+    return new Date(d.getTime() + (d.getTimezoneOffset() + 7 * 60) * 60000);
+}
+
 function formatRupiah (amount) {
     return "Rp " + amount.toLocaleString("id-ID");
 }
@@ -18,9 +23,14 @@ function whatsappLink (message) {
     return url;
 }
 
+function mapsLink () {
+    if (shop.mapsUrl) return shop.mapsUrl;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(shop.mapsQuery);
+}
+
 function productImage (product) {
     if (product.image) {
-        return '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '">';
+        return '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" loading="lazy">';
     }
     return product.emoji || "🛒";
 }
