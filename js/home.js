@@ -9,7 +9,6 @@ function renderHome () {
 
     renderHero();
     renderSlider();
-    renderTicker();
     renderDuty(day, hour);
     renderCategories();
     renderFavorites();

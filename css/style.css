@@ -333,6 +333,7 @@ h1, h2, h3, h4 {
     margin-top: 10px; 
     color: #94A3B8; 
     font-size: 16px; 
+    font-weight: bold;
 }
 
 .hero-location {
@@ -377,7 +378,6 @@ h1, h2, h3, h4 {
 .tilted-tag {
     position: relative; 
     z-index: 1; 
-    width: 220px; 
     color: #1B2638;
     border-radius: 28px; 
     padding: 20px 22px; 
@@ -901,7 +901,7 @@ table.schedule {
 }
 
 .filters { 
-    position: sticky; 
+    position: static; 
     top: 76px; 
     z-index: 10; 
     background: #F3F6FB; 
