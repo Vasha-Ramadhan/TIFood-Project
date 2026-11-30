@@ -53,7 +53,8 @@ function renderHero () {
         '<div class="container">' +
             "<div>" +
                 '<span class="status' + (isOpen ? "" : " closed") + '"><i></i>' + statusText + "</span>" +
-                '<h1>Lagi pengen <span class="nowrap"><span class="rotator" id="rotator">ngemil</span>?</span></h1>' +
+                '<p class="hours">' + escapeHtml(hoursText) + "</p>" +
+                '<h1>Lagi pengen <span class="nowrap"><span class="rotator" id="rotator">ngemil</span> ? </span></h1>' +
                 '<p class="lead">Snack mulai ' + formatRupiah(lowestPrice()) + ", makanan hangat, dan kopi di " + escapeHtml(shop.building) + ". Cek dulu di sini, lalu mampir ke stan TIFood.</p>" +
                 '<form class="hero-search" action="catalog.html" autocomplete="off">' +
                     '<input id="hero-search-input" name="search" placeholder="Cari: Oreo, Pop Mie, Americano" aria-label="Cari produk" aria-controls="suggest">' +
@@ -61,7 +62,7 @@ function renderHero () {
                     '<div class="suggest" id="suggest" hidden></div>' +
                 "</form>" +
                 '<div class="quick-chips"><span>Populer:</span>' + chipsHtml + "</div>" +
-                '<p class="hours">' + escapeHtml(hoursText) + " · 📍 " + escapeHtml(shop.spot) + "</p>" +
+                '<p class="hero-location"> 📍 ' + escapeHtml(shop.spot) + '</p>' +  
             "</div>" +
             '<div class="hero-showcase">' + tiltedTagsHtml + "</div>" +
         "</div>";
@@ -70,10 +71,9 @@ function renderHero () {
     setupSuggestions();
 }
 
-// Kata di judul berganti-ganti: "Lagi pengen ngemil?" → "makan berat?" → ...
 function setupRotator () {
     const el = document.getElementById("rotator");
-    const words = ["ngemil", "makan berat", "yang seger", "ngopi"];
+    const words = ["ngemil", "makan ", "minum", "ngopi"];
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let index = 0;
     setInterval(function () {
@@ -156,7 +156,6 @@ function renderTicker () {
             oneRound += "<span>" + photo + escapeHtml(p.name) + " " + formatRupiah(p.price) + "</span>";
         }
     }
-    // diulang 2x supaya animasinya menyambung tanpa jeda
     document.getElementById("ticker").innerHTML = oneRound + oneRound;
 }
 
@@ -196,21 +195,99 @@ function renderDuty (day, hour) {
 
 /* ---------- Kategori & produk favorit ---------- */
 function renderCategories () {
-    const categoryList = [["Snack", "img/snack.png"], ["Makanan", "img/makanan.png"], ["Minuman", "img/minuman.png"]];
+    const categoryList = [
+        ["Snack",   "Camilan manis & gurih untuk teman kuliah"],
+        ["Makanan", "Menu mengenyangkan & siap santap"],
+        ["Minuman", "Kopi, teh dingin, dan pelepas dahaga"]
+    ];
+    const perCategory = 5;
+    const interval = 3000;
+
     let tilesHtml = "";
+    const picksByCategory = [];
     for (let i = 0; i < categoryList.length; i++) {
         const name = categoryList[i][0];
+        const description = categoryList[i][1];
         let count = 0;
+        const picks = [];
         for (let k = 0; k < products.length; k++) {
-            if (products[k].category === name) count++;
+            if (products[k].category !== name) continue;
+            count++;
+            if (products[k].image && picks.length < perCategory) picks.push(products[k]);
         }
+        picksByCategory.push(picks);
+
+        let slides = "";
+        for (let k = 0; k <= picks.length; k++) {
+            slides += '<div class="cat-slide-item"><img src="' + escapeHtml(picks[k % picks.length].image) + '" alt="" loading="lazy"></div>';
+        }
+        let dots = "";
+        for (let k = 0; k < picks.length; k++) {
+            dots += "<i" + (k === 0 ? ' class="active"' : "") + "></i>";
+        }
+
         tilesHtml +=
             '<a class="cat-' + name.toLowerCase() + '" href="catalog.html?category=' + name + '">' +
-                '<div class="cat-img"><img src="' + categoryList[i][1] + '" alt="' + name + '" loading="lazy"></div>' +
-                "<div><h3>" + name + "</h3><p>" + count + " produk</p></div>" +
+                '<div class="cat-box" aria-hidden="true">' +
+                    '<div class="cat-box-top"><small>Contoh menu</small><b class="cat-price">' + formatRupiah(picks[0].price) + "</b></div>" +
+                    '<div class="cat-slide"><div class="cat-slide-track">' + slides + "</div></div>" +
+                    '<div class="cat-box-bottom"><span class="cat-name">' + escapeHtml(picks[0].name) + '</span><div class="cat-dots">' + dots + "</div></div>" +
+                "</div>" +
+                '<div class="cat-foot">' +
+                    "<div>" +
+                        "<h3>" + name + "</h3>" +
+                        '<p class="cat-desc">' + description + "</p>" +
+                        '<span class="cat-count">' + count + " produk</span>" +
+                    "</div>" +
+                    '<span class="cat-go" aria-hidden="true">›</span>' +
+                "</div>" +
             "</a>";
     }
     document.getElementById("categories").innerHTML = tilesHtml;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const boxes = document.querySelectorAll(".cat-box");
+    for (let i = 0; i < boxes.length; i++) {
+        setupCategorySlide(boxes[i], picksByCategory[i], interval, i * 1000);
+    }
+}
+
+function setupCategorySlide (box, picks, interval, delay) {
+    const track = box.querySelector(".cat-slide-track");
+    const dots = box.querySelectorAll(".cat-dots i");
+    const nameEl = box.querySelector(".cat-name");
+    const priceEl = box.querySelector(".cat-price");
+    const count = picks.length;
+    if (count <= 1) return;
+    let position = 0;
+
+    function showInfo (index) {
+        nameEl.textContent = picks[index].name;
+        priceEl.textContent = formatRupiah(picks[index].price);
+        for (let k = 0; k < dots.length; k++) {
+            dots[k].classList.toggle("active", k === index);
+        }
+    }
+
+    setTimeout(function () {
+        setInterval(function () {
+            if (box.closest("a").matches(":hover")) return;
+
+            position++;
+            track.style.transition = "transform .6s ease";
+            track.style.transform = "translateX(-" + position * 100 + "%)";
+            showInfo(position % count);
+
+            if (position === count) {
+                setTimeout(function () {
+                    track.style.transition = "none";
+                    track.style.transform = "translateX(0)";
+                    position = 0;
+                }, 650);
+            }
+        }, interval);
+    }, delay);
 }
 
 function renderFavorites () {

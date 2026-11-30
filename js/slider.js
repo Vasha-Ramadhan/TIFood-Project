@@ -1,3 +1,24 @@
+// Pita produk bergerak di sisi kanan banner, isinya produk sesuai kategori banner
+function slideProducts(category) {
+    let rows = ["", ""];
+    let index = 0;
+    for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        if (p.category !== category || !p.image) continue;
+        rows[index % 2] +=
+            '<a class="mini-card" href="product-detail.html?id=' + p.id + '" tabindex="-1">' +
+                '<img src="' + escapeHtml(p.image) + '" alt="" loading="lazy">' +
+                "<span>" + escapeHtml(p.name) + "</span>" +
+                "<b>" + formatRupiah(p.price) + "</b>" +
+            "</a>";
+        index++;
+    }
+    return '<div class="slide-products" aria-hidden="true">' +
+        '<div class="slide-row"><div class="slide-row-track">' + rows[0] + rows[0] + "</div></div>" +
+        '<div class="slide-row reverse"><div class="slide-row-track">' + rows[1] + rows[1] + "</div></div>" +
+    "</div>";
+}
+
 function renderSlider() {
     const container = document.getElementById("slider");
     let slidesHtml = "";
@@ -8,7 +29,7 @@ function renderSlider() {
             '<div class="slide ' + b.color + '">' +
                 '<div class="slide-text"><h2>' + escapeHtml(b.title) + "</h2><p>" + escapeHtml(b.text) + "</p>" +
                 '<a class="btn" href="' + escapeHtml(b.link) + '">' + escapeHtml(b.button) + "</a></div>" +
-                '<img src="' + escapeHtml(b.image) + '" alt="">' +
+                slideProducts(b.category) +
             "</div>";
         dotsHtml += '<button data-index="' + i + '" aria-label="Banner ' + (i + 1) + '"></button>';
     }

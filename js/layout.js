@@ -15,15 +15,20 @@ function renderSocialIcons() {
 }
 
 function renderLayout(page) {
+    const atLocation = (page === "home" && location.hash === "#lokasi");
     document.getElementById("topbar").innerHTML =
         '<div class="container">' +
             '<a href="index.html"><img class="logo" src="img/logo.png" alt="TIFood"></a>' +
             "<nav>" +
-                '<a href="index.html"' + (page === "home" ? ' class="active"' : "") + ">Beranda</a>" +
-                '<a href="catalog.html"' + (page === "catalog" ? ' class="active"' : "") + ">Katalog</a>" +
-                '<a href="index.html#lokasi">Lokasi</a>' +
+                '<span class="nav-pill" aria-hidden="true"></span>' +
+                '<a href="index.html" id="nav-home"' + (page === "home" && !atLocation ? ' class="active" aria-current="page"' : "") + ">Beranda</a>" +
+                '<a href="index.html#lokasi" id="nav-location"' + (atLocation ? ' class="active" aria-current="location"' : "") + ">Lokasi</a>" +
+                '<a href="catalog.html"' + (page === "catalog" ? ' class="active" aria-current="page"' : "") + ">Katalog</a>" +
             "</nav>" +
         "</div>";
+
+    setupNavPill();
+    if (page === "home") setupLocationNav();
 
     document.getElementById("footer").innerHTML =
         '<div class="container footer-body">' +
@@ -33,7 +38,7 @@ function renderLayout(page) {
                 renderSocialIcons() +
             "</div>" +
             "<div><h4>Menu</h4>" +
-                '<a href="index.html">Beranda</a><a href="catalog.html">Katalog produk</a>' +
+                '<a href="index.html">Beranda</a><a href="index.html#lokasi">Lokasi stan</a><a href="catalog.html">Katalog produk</a>' +
                 '<a href="' + whatsappLink("") + '" target="_blank" rel="noopener">WhatsApp penjaga</a>' +
             "</div>" +
             "<div><h4>Lokasi &amp; jam buka</h4><p>" + escapeHtml(shop.building) + "<br>" + escapeHtml(shop.spot) + "</p>" +
@@ -41,4 +46,91 @@ function renderLayout(page) {
                 '<a href="' + mapsLink() + '" target="_blank" rel="noopener">Buka di Google Maps</a></div>' +
         "</div>" +
         '<div class="footer-bottom">© ' + new Date().getFullYear() + ' TIFood. Semua hak dilindungi.</div>';
+}
+
+function moveNavPill () {
+    const nav = document.querySelector(".topbar nav");
+    const pill = nav.querySelector(".nav-pill");
+    const active = nav.querySelector("a.active");
+    if (!active) {
+        pill.style.opacity = "0";
+        return;
+    }
+
+    const padX = parseFloat(getComputedStyle(active).paddingLeft);
+    pill.style.opacity = "1";
+    pill.style.width = (active.offsetWidth - padX * 2) + "px";
+    pill.style.height = "3px";
+    pill.style.transform = "translate(" + (active.offsetLeft + padX) + "px, " + (active.offsetTop + active.offsetHeight - 8) + "px)";
+}
+
+function setupNavPill () {
+    moveNavPill();
+    const enable = function () {
+        moveNavPill();
+        document.querySelector(".nav-pill").classList.add("ready");
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(enable);
+    else window.addEventListener("load", enable);
+    window.addEventListener("resize", moveNavPill);
+    window.addEventListener("load", moveNavPill);
+}
+
+function scrollToLocation (smooth) {
+    const section = document.getElementById("lokasi");
+    if (!section) return;
+    section.classList.add("visible");
+    const root = document.documentElement;
+    if (!smooth) root.style.scrollBehavior = "auto"; // lompat langsung, tanpa animasi dari atas
+    section.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    root.style.scrollBehavior = "";
+}
+
+function setupLocationNav () {
+    const section = document.getElementById("lokasi");
+    const homeLink = document.getElementById("nav-home");
+    const locationLink = document.getElementById("nav-location");
+    if (!section) return;
+
+    if (location.hash === "#lokasi") {
+        let userScrolled = false;
+        const stop = function () { userScrolled = true; };
+        window.addEventListener("wheel", stop, { once: true, passive: true });
+        window.addEventListener("touchstart", stop, { once: true, passive: true });
+        window.addEventListener("keydown", stop, { once: true });
+
+        const align = function () { if (!userScrolled) scrollToLocation(false); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+        window.addEventListener("load", align);
+}
+
+    locationLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        scrollToLocation(true);
+        history.replaceState(null, "", "#lokasi");
+    });
+    function goHomeTop(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        history.replaceState(null, "", location.pathname);
+    }
+    homeLink.addEventListener("click", goHomeTop);
+    const logoLink = document.querySelector(".topbar .container > a");
+    if (logoLink) logoLink.addEventListener("click", goHomeTop);
+
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(function (entries) {
+        const atLocation = entries[0].isIntersecting;
+        locationLink.classList.toggle("active", atLocation);
+        homeLink.classList.toggle("active", !atLocation);
+        if (atLocation) {
+            locationLink.setAttribute("aria-current", "location");
+            homeLink.removeAttribute("aria-current");
+        } else {
+            homeLink.setAttribute("aria-current", "page");
+            locationLink.removeAttribute("aria-current");
+        }
+        moveNavPill();
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    observer.observe(section);
 }

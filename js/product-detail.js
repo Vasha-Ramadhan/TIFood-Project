@@ -36,7 +36,7 @@ function renderDetail() {
     const whatsappMessage = "Halo, apakah " + product.name + " masih ada?";
 
     container.innerHTML =
-        '<a class="back" href="catalog.html">‹ Kembali ke katalog</a>' +
+        '<a class="back-link" id="back-link" href="catalog.html?category=' + encodeURIComponent(product.category) + '">\u2190 Kembali ke katalog</a>' +
         '<div class="detail ' + categoryClass(product) + '">' +
             '<div class="detail-image">' + productImage(product) +
                 '<span class="price-tag large">' + formatRupiah(product.price) + "</span></div>" +
@@ -46,9 +46,24 @@ function renderDetail() {
                 "<h2>Tentang produk ini</h2>" +
                 '<ul class="specs">' + specsHtml + "</ul>" +
                 '<a class="btn green" href="' + whatsappLink(whatsappMessage) + '" target="_blank" rel="noopener">Tanya stok via WhatsApp</a>' +
-                '<p class="buy-info">Bayar langsung di stan TIFood, ' + escapeHtml(shop.building) + " " + escapeHtml(shop.spot.toLowerCase()) + ". Buka Senin–Jumat " + shop.openTime + "–" + shop.closeTime + ".</p>" +
+                '<p class="buy-note">Bayar langsung di stan TIFood, ' + escapeHtml(shop.building) + " " + escapeHtml(shop.spot.toLowerCase()) + ". Buka Senin–Jumat " + shop.openTime + "–" + shop.closeTime + ".</p>" +
             "</div>" +
         "</div>" +
         '<section class="section"><div class="section-title"><h2>Produk serupa</h2><a href="catalog.html?category=' + encodeURIComponent(product.category) + '">Lihat semua ' + product.category + "</a></div>" +
         '<div class="card-grid">' + relatedHtml + "</div></section>";
+
+        const backLink = document.getElementById("back-link");
+        if (backLink && document.referrer) {
+            let fromCatalog = false;
+            try {
+                const ref = new URL(document.referrer);
+                fromCatalog = ref.origin === location.origin && ref.pathname.endsWith("catalog.html");
+            } catch (e) {}
+            if (fromCatalog) {
+                backLink.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    history.back();
+                });
+            }
+        }
 }

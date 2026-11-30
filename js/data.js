@@ -9,7 +9,7 @@ const shop = {
     spot     : "Lantai 1, dekat pintu masuk",
     manager  : "POTI",
     address  : "Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
-    mapsQuery : "Jurusan Teknologi Informasi Politeknik Negeri Jember",
+    mapsQuery : "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember",
     mapsUrl   : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A"
 };
 
@@ -136,9 +136,9 @@ const favoriteNames = ["Oreo Mini", "Onigiri", "You C1000", "Pop Mie Soto"];
 
 const homeBanners = [
     { title: "Snack mulai Rp 500", text: "Puluhan pilihan camilan: biskuit, keripik, wafer, sampai permen.",
-        button: "Lihat snack", link: "catalog.html?category=Snack", image: "img/banner-snack.png", color: "cat-snack" },
+        button: "Lihat snack", link: "catalog.html?category=Snack", category: "Snack", color: "cat-snack" },
     { title: "Lapar saat jam kuliah?", text: "Nasi ayam, mie ayam, onigiri, dan Pop Mie hangat siap mengisi perut.",
-        button: "Lihat makanan", link: "catalog.html?category=Makanan", image: "img/banner-makanan.png", color: "cat-makanan" },
+        button: "Lihat makanan", link: "catalog.html?category=Makanan", category: "Makanan", color: "cat-makanan" },
     { title: "Ngantuk di kelas siang?", text: "Americano, teh, dan minuman dingin siap bikin melek lagi sampai jam pulang.",
-        button: "Lihat minuman", link: "catalog.html?category=Minuman", image: "img/banner-minuman.png", color: "cat-minuman" },
+        button: "Lihat minuman", link: "catalog.html?category=Minuman", category: "Minuman", color: "cat-minuman" },
 ];

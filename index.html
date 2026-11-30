@@ -18,7 +18,8 @@
             <section class = "duty" id = "duty"></section>
             <section class = "section">
                 <div class = "section-title">
-                    <h2>Mau Jajan Apa?</h2></div>
+                    <h2>Mau Jajan Apa?</h2>
+                    <p class="section-note">Pilih kategori untuk melihat seluruh menu</p></div>
                 <div class = "categories" id = "categories"></div>
             </section>
             
@@ -91,6 +92,11 @@
     <script src="js/shop-status.js"></script>
     <script src="js/slider.js"></script>
     <script src="js/home.js"></script>
-    <script>renderLayout("home"); renderHome(); setupReveal(".slider, .duty, .section, .cta");</script>
+    <script>
+        renderLayout("home");
+        renderHome();
+        setupReveal(".slider, .duty, .section, .cta");
+        if (location.hash === "#lokasi") scrollToLocation(false);
+    </script>
 </body>
 </html>

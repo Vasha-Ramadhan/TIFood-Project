@@ -2,7 +2,8 @@ function renderCatalog() {
     const params = new URLSearchParams(location.search);
     let keyword = params.get("search") || "";
     let selectedCategory = params.get("category") || "Semua";
-    let sortBy = "price-asc";
+    let sortBy = params.get("sort") || "price-asc";
+    if (["price-asc", "price-desc", "name"].indexOf(sortBy) === -1) sortBy = "price-asc";
 
     const searchInput = document.getElementById("search");
     const sortSelect = document.getElementById("sort");
@@ -10,8 +11,19 @@ function renderCatalog() {
     const cardsEl = document.getElementById("card-grid");
     const countEl = document.getElementById("result-count");
     searchInput.value = keyword;
+    sortSelect.value = sortBy;
+
+    function syncUrl() {
+    const query = new URLSearchParams();
+    if (keyword.trim()) query.set("search", keyword.trim());
+    if (selectedCategory !== "Semua") query.set("category", selectedCategory);
+    if (sortBy !== "price-asc") query.set("sort", sortBy);
+    const qs = query.toString();
+    try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "")); } catch (e) {}
+}
 
     function update() {
+        syncUrl();
         let results = [];
         for (let i = 0; i < products.length; i++) {
             const p = products[i];
