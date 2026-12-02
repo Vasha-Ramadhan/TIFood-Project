@@ -1,0 +1,146 @@
+.page-head {
+    background: #1B2638;
+    color: #fff;
+    border-radius: 0 0 32px 32px;
+    padding: 24px 0 28px;
+    position: relative;
+    overflow: hidden;
+}
+.page-head::before, .page-head::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+.page-head::before {
+    width: 220px;
+    height: 220px;
+    background: #D5CCFF;
+    opacity: .3;
+    right: 8%;
+    top: -70px;
+}
+.page-head::after {
+    width: 110px;
+    height: 110px;
+    background: #FFE08A;
+    right: 20%;
+    bottom: -40px;
+}
+.page-head .container {
+    position: relative;
+    z-index: 1;
+}
+.page-head h1 {
+    font-size: 38px;
+    letter-spacing: -.5px;
+}
+.page-head p {
+    color: #CBD5E1;
+    font-size: 17px;
+    margin: 4px 0 16px;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    color: #1B2638;
+    border-radius: 999px;
+    padding: 0 22px;
+    height: 52px;
+    max-width: 600px;
+}
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 18px;
+}
+.filters {
+    position: static;
+    top: 76px;
+    z-index: 10;
+    background: #F3F6FB;
+    padding: 20px 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.options button {
+    border: 2px solid #1B2638;
+    background: transparent;
+    border-radius: 999px;
+    padding: 8px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.options button:hover {
+    background: #fff;
+}
+.options button.active {
+    background: #1B2638;
+    color: #fff;
+}
+.sort select {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  border: 2px solid #1B2638;
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 9px 48px 9px 20px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%231B2638' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 20px center;
+}
+.result-count {
+    color: #5B6577;
+    margin: 4px 0 20px;
+}
+.search-history {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #B8C4DA;
+}
+.search-history .muted {
+    color: #B8C4DA;
+}
+.search-history:empty {
+    display: none;
+}
+.history-chip {
+    background: #fff;
+    color: #1B2638;
+    border: 2px solid #1B2638;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.history-chip:hover {
+    background: #FFE08A;
+    color: #1B2638;
+}
+.history-clear {
+    background: none;
+    border: 0;
+    color: #B8C4DA;
+    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
+}
+.history-clear:hover {
+    color: #fff;
+}
