@@ -34,7 +34,7 @@ function renderLayout(page) {
         '<div class="container footer-body">' +
             "<div>" +
                 '<img class="footer-logo" src="img/logo.png" alt="TIFood">' +
-                "<p>Booth kampus penyedia snack, makanan, dan minuman untuk mahasiswa, dosen, dan tendik.</p>" +
+                "<p>Stan jajan di Gedung TI Polije, dikelola POTI.</p>" +
                 renderSocialIcons() +
             "</div>" +
             "<div><h4>Menu</h4>" +
@@ -45,7 +45,7 @@ function renderLayout(page) {
                 "<p>Senin–Jumat<br>" + shop.openTime + "–" + shop.closeTime + "</p>" +
                 '<a href="' + mapsLink() + '" target="_blank" rel="noopener">Buka di Google Maps</a></div>' +
         "</div>" +
-        '<div class="footer-bottom">© ' + new Date().getFullYear() + ' TIFood. Semua hak dilindungi.</div>';
+        '<div class="footer-bottom">© ' + new Date().getFullYear() + ' TIFood </div>';
 }
 
 function moveNavPill () {
@@ -81,7 +81,7 @@ function scrollToLocation (smooth) {
     if (!section) return;
     section.classList.add("visible");
     const root = document.documentElement;
-    if (!smooth) root.style.scrollBehavior = "auto"; // lompat langsung, tanpa animasi dari atas
+    if (!smooth) root.style.scrollBehavior = "auto";
     section.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     root.style.scrollBehavior = "";
 }

@@ -11,7 +11,6 @@ function renderHome () {
     renderSlider();
     renderDuty(day, hour);
     renderCategories();
-    renderFavorites();
     renderSteps();
     renderSchedule(day, hour);
     renderLocation();
@@ -53,7 +52,7 @@ function renderHero () {
             "<div>" +
                 '<span class="status' + (isOpen ? "" : " closed") + '"><i></i>' + statusText + "</span>" +
                 '<p class="hours">' + escapeHtml(hoursText) + "</p>" +
-                '<h1>Lagi pengen <span class="nowrap"><span class="rotator" id="rotator">ngemil</span> ? </span></h1>' +
+                '<h1>Lagi pengen <span class="nowrap"><span class="rotator" id="rotator">ngemil</span>?</span></h1>' +
                 '<p class="lead">Snack mulai ' + formatRupiah(lowestPrice()) + ", makanan hangat, dan kopi di " + escapeHtml(shop.building) + ". Cek dulu di sini, lalu mampir ke stan TIFood.</p>" +
                 '<form class="hero-search" action="catalog.html" autocomplete="off">' +
                     '<input id="hero-search-input" name="search" placeholder="Cari: Oreo, Pop Mie, Americano" aria-label="Cari produk" aria-controls="suggest">' +
@@ -289,14 +288,6 @@ function setupCategorySlide (box, picks, interval, delay) {
     }, delay);
 }
 
-function renderFavorites () {
-    let favoritesHtml = "";
-    for (let i = 0; i < favoriteNames.length; i++) {
-        const p = findProduct(favoriteNames[i]);
-        if (p) favoritesHtml += productCard(p);
-    }
-    document.getElementById("favorites").innerHTML = favoritesHtml;
-}
 
 /* ---------- Cara beli: tiap langkah bisa diklik ---------- */
 function renderSteps () {
@@ -343,7 +334,7 @@ function setupScheduleDialog () {
         else dialog.setAttribute("open", "");
     });
     dialog.querySelector(".dialog-close").addEventListener("click", function () { dialog.close(); });
-    // klik area gelap di luar kotak untuk menutup
+
     dialog.addEventListener("click", function (e) {
         if (e.target === dialog) dialog.close();
     });

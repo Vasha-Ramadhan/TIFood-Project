@@ -13,7 +13,9 @@ function slideProducts(category) {
             "</a>";
         index++;
     }
-    return '<div class="slide-products" aria-hidden="true">' +
+    const perRow = Math.ceil(index / 2);
+    const duration = Math.max(15, Math.round(perRow * 140 / 42));
+    return '<div class="slide-products" aria-hidden="true" style="--row-speed:' + duration + 's">' +
         '<div class="slide-row"><div class="slide-row-track">' + rows[0] + rows[0] + "</div></div>" +
         '<div class="slide-row reverse"><div class="slide-row-track">' + rows[1] + rows[1] + "</div></div>" +
     "</div>";

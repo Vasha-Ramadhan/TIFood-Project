@@ -40,10 +40,13 @@ h1, h2, h3, h4 {
     outline: 3px solid #F26B1D; 
     outline-offset: 3px; 
 }
-.container { 
-    max-width: 1200px; 
-    margin: 0 auto; 
-    padding: 0 32px; 
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4vw, 64px);
+}
+@media (min-width: 1800px) {
+    .container { max-width: 1600px; }
 }
 .muted { 
     color: #5B6577; 
@@ -712,14 +715,14 @@ h1, h2, h3, h4 {
     color: #1B2638; 
     opacity: .8; 
 }
-.steps > a:nth-child(1) { 
-    background: #FFE08A; 
+.steps > a:nth-child(1) {
+    background: #FFD9B3;
 }
-.steps > a:nth-child(2) { 
-    background: #FFB8A8; 
+.steps > a:nth-child(2) {
+    background: #D5CCFF;
 }
-.steps > a:nth-child(3) { 
-    background: #BDEBD2; 
+.steps > a:nth-child(3) {
+    background: #BDEBD2;
 }
 
 /* jadwal piket */
@@ -1177,11 +1180,11 @@ table.schedule {
 .slide-row { 
     overflow: hidden; 
 }
-.slide-row-track { 
-    display: flex; 
-    gap: 12px; 
-    width: max-content; 
-    animation: ticker-scroll 40s linear infinite; 
+.slide-row-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: ticker-scroll var(--row-speed, 40s) linear infinite;
 }
 .slide-row.reverse .slide-row-track { 
     animation-direction: reverse; 
@@ -2106,4 +2109,44 @@ table.schedule {
     .tag-hint {
         display: none;
     }
+}
+.search-history { 
+    display: flex; 
+    flex-wrap: wrap; 
+    align-items: center; 
+    gap: 8px; 
+    margin-top: 12px; 
+    font-size: 14px; 
+    color: #B8C4DA; 
+}
+.search-history .muted { 
+    color: #B8C4DA; 
+}
+.search-history:empty { 
+    display: none; 
+}
+.history-chip { 
+    background: #fff; 
+    color: #1B2638; 
+    border: 2px solid #1B2638; 
+    border-radius: 999px; 
+    padding: 4px 12px; 
+    font: inherit; 
+    font-weight: 600; 
+    cursor: pointer; 
+}
+.history-chip:hover { 
+    background: #FFE08A; 
+    color: #1B2638; 
+}
+.history-clear { 
+    background: none; 
+    border: 0; 
+    color: #B8C4DA; 
+    text-decoration: underline; 
+    font: inherit; 
+    cursor: pointer; 
+}
+.history-clear:hover { 
+    color: #fff; 
 }
