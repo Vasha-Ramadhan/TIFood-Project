@@ -344,11 +344,16 @@ function setupScheduleDialog () {
 /* ---------- Lokasi stan ---------- */
 
 function renderLocationPhoto () {
+    let points = "";
+    for (let i = 0; i < shop.photoPoints.length; i++) {
+        points += "<li>" + escapeHtml(shop.photoPoints[i]) + "</li>";
+    }
     document.getElementById("location-photo").innerHTML =
         '<img src="' + shop.photo + '" alt="Foto stan TIFood di ' + escapeHtml(shop.building) + '" loading="lazy">' +
         '<div class="location-photo-text">' +
             "<h3>" + escapeHtml(shop.photoTitle) + "</h3>" +
             "<p>" + escapeHtml(shop.photoCaption) + "</p>" +
+            '<ul class="location-points">' + points + "</ul>" +
         "</div>";
 }
 

@@ -13,8 +13,13 @@ const shop = {
     mapsUrl  : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A",
     photo    : "img/stan-tifood.png",
     photoTitle   : "Ini tampilan stan kami",
-    photoCaption : "Cari meja dengan banner TIFood, di sebelah kiri pintu masuk Gedung TI. Kalau ramai, tanya saja ke penjaga stan."
-};
+    photoCaption : "Stan TIFood ada di lobi Gedung TI Polije lantai 1, dekat pintu masuk. Mampir di sela kuliah, atau tanya langsung ke penjaga stan kalau butuh bantuan.",
+    photoPoints  : [
+        "📍 Gedung TI Polije, lantai 1, dekat pintu masuk",
+        "🕗 Senin–Jumat, 08.00–16.00",
+        "🍙 Tersedia makanan, minuman, dan snack",
+        "👥 Dikelola oleh POTI"
+]};
 
 // Kalimat ajakan di pita berjalan (di antara kalimat ini akan diselipkan produk)
 const tickerMessages = [
