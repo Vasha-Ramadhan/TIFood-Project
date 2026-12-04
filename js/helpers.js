@@ -45,7 +45,10 @@ function productCard (p) {
         '<div class="card-body">' +
             '<span class="badge">' + escapeHtml(p.category) + "</span>" +
             "<h3>" + escapeHtml(p.name) + "</h3>" +
-            '<span class="price-tag">' + formatRupiah(p.price) + "</span>" +
+            '<div class="card-price">' +
+                '<span class="price-tag">' + formatRupiah(p.price) + "</span>" +
+                '<span class="card-hint">Lihat detail →</span>' +
+            "</div>" +
         "</div></a>";
 }
 

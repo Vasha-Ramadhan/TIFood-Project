@@ -13,6 +13,7 @@ function renderHome () {
     renderCategories();
     renderSteps();
     renderSchedule(day, hour);
+    renderLocationPhoto();
     renderLocation();
     setupScheduleDialog();
 
@@ -341,6 +342,16 @@ function setupScheduleDialog () {
 }
 
 /* ---------- Lokasi stan ---------- */
+
+function renderLocationPhoto () {
+    document.getElementById("location-photo").innerHTML =
+        '<img src="' + shop.photo + '" alt="Foto stan TIFood di ' + escapeHtml(shop.building) + '" loading="lazy">' +
+        '<div class="location-photo-text">' +
+            "<h3>" + escapeHtml(shop.photoTitle) + "</h3>" +
+            "<p>" + escapeHtml(shop.photoCaption) + "</p>" +
+        "</div>";
+}
+
 function renderLocation () {
     document.getElementById("location").innerHTML =
         '<div class="location-info">' +

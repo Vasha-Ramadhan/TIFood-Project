@@ -9,8 +9,11 @@ const shop = {
     spot     : "Lantai 1, dekat pintu masuk",
     manager  : "POTI",
     address  : "Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
-    mapsQuery : "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember",
-    mapsUrl   : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A"
+    mapsQuery: "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember",
+    mapsUrl  : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A",
+    photo    : "img/stan-tifood.png",
+    photoTitle   : "Ini tampilan stan kami",
+    photoCaption : "Cari meja dengan banner TIFood, di sebelah kiri pintu masuk Gedung TI. Kalau ramai, tanya saja ke penjaga stan."
 };
 
 // Kalimat ajakan di pita berjalan (di antara kalimat ini akan diselipkan produk)

@@ -901,13 +901,20 @@ table.schedule {
     margin-top: 10px;
     font-size: 14px;
     font-weight: 700;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity .2s, transform .2s;
-}
-.tilted-tag:hover .tag-hint, .tilted-tag:focus-visible .tag-hint {
     opacity: .75;
-    transform: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+    .tag-hint {
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity .2s, transform .2s;
+    }
+    .tilted-tag:hover .tag-hint,
+    .tilted-tag:focus-visible .tag-hint {
+        opacity: .75;
+        transform: none;
+    }
 }
 
 /* 43. Membuat animasi kartu mengambang */
@@ -1172,6 +1179,38 @@ table.schedule {
     width: 100%;
     height: 100%;
     border: 0;
+}
+.location-photo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border: 2px solid #1B2638;
+    border-radius: 32px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.location-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    display: block;
+    order: 2;
+}
+.location-photo-text {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+.location-photo-text h3 {
+    font-size: 30px;
+}
+.location-photo-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #5B6577;
 }
 
 /* 60. Mengatur jarak antarparagraf footer */

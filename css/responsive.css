@@ -524,6 +524,21 @@
     .location {
         grid-template-columns: 1fr;
     }
+    .location-photo {
+        grid-template-columns: 1fr;
+    }
+    .location-photo img {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+    }
+    .location-photo-text {
+        padding: 22px 20px;
+    }
+    .location-photo-text h3 {
+        font-size: 24px;
+    }
 
     /* Mengatur tinggi minimum tampilan peta lokasi */
     .location-map {
@@ -587,14 +602,23 @@
     .location-info h3 {
         font-size: 24px;
     }
-
+    .location-photo {
+    grid-template-columns: 1fr;
+    }
+    .location-photo img {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+    }
+    .location-photo-text {
+        padding: 22px 20px;
+    }
+    .location-photo-text h3 {
+        font-size: 24px;
+    }
     /* Mengatur ukuran teks pada informasi singkat */
     .quick-chips {
         font-size: 14px;
-    }
-
-    /* Menyembunyikan petunjuk tag pada layar smartphone */
-    .tag-hint {
-        display: none;
     }
 }
