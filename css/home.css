@@ -1,3 +1,4 @@
+/* 1. Mengatur tampilan utama hero */
 .hero {
     background: #1B2638;
     color: #fff;
@@ -11,6 +12,8 @@
     padding-top: 56px;
     padding-bottom: 72px;
 }
+
+/* 2. Mengatur status buka dan tutup */
 .status {
     display: inline-flex;
     align-items: center;
@@ -35,6 +38,8 @@
 .status.closed i {
     background: #F87171;
 }
+
+/* 3. Mengatur judul dan deskripsi hero */
 .hero h1 {
     font-size: 60px;
     margin: 20px 0 14px;
@@ -46,6 +51,8 @@
     max-width: 30em;
     margin-bottom: 28px;
 }
+
+/* 4. Mengatur kolom pencarian pada hero */
 .hero-search {
     display: flex;
     background: #fff;
@@ -66,6 +73,8 @@
 .hero-search .btn {
     height: 50px;
 }
+
+/* 5. Mengatur informasi jam operasional dan lokasi */
 .hero .hours {
     margin-top: 10px;
     color: #94A3B8;
@@ -77,6 +86,8 @@
     color: #94A3B8;
     font-size: 16PX;
 }
+
+/* 6. Mengatur susunan produk pada hero */
 .hero-showcase {
     position: relative;
     display: grid;
@@ -86,6 +97,8 @@
     align-content: center;
     padding: 12px 0;
 }
+
+/* 7. Membuat dekorasi lingkaran pada showcase */
 .hero-showcase::before, .hero-showcase::after {
     content: "";
     position: absolute;
@@ -109,6 +122,8 @@
     right: 2%;
     bottom: 0;
 }
+
+/* 8. Mengatur tampilan kartu produk showcase */
 .tilted-tag {
     position: relative;
     z-index: 1;
@@ -134,6 +149,8 @@
     margin: 4px 0 12px;
     line-height: 1.1;
 }
+
+/* 9. Mengatur posisi dan kemiringan kartu showcase */
 .tilted-tag:nth-child(1) {
     grid-column: 1;
     grid-row: 1;
@@ -153,6 +170,8 @@
     rotate: -3deg;
     animation-delay: -3.2s;
 }
+
+/* 10. Mengatur tampilan ticker atau teks berjalan */
 .ticker {
     background: #566170;
     color: #fff;
@@ -188,6 +207,8 @@
     border-radius: 50%;
     padding: 3px;
 }
+
+/* 11. Mengatur variasi warna ticker */
 .ticker-track span:nth-child(4n+2) {
     background: #BDEBD2;
 }
@@ -197,6 +218,8 @@
 .ticker-track span:nth-child(4n) {
     background: #FFC2D6;
 }
+
+/* 12. Membuat animasi teks berjalan */
 @keyframes ticker-scroll {
     to {
         transform: translateX(-50%);
@@ -215,11 +238,15 @@
         animation: none;
     }
 }
+
+/* 13. Mengatur teks keterangan section */
 .section-note {
     color: #5B6577;
     font-weight: 600;
     font-size: 15px;
 }
+
+/* 14. Mengatur tampilan informasi jadwal piket */
 .duty {
     background: #D5CCFF;
     border-radius: 28px;
@@ -264,6 +291,8 @@
 .duty-hours div.now small {
     color: #CBD5E1;
 }
+
+/* 15. Mengatur tampilan kategori produk */
 .categories {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -284,6 +313,8 @@
     transform: translateY(-4px);
     box-shadow: 0 12px 0 #1B2638;
 }
+
+/* 16. Mengatur kotak informasi kategori */
 .cat-box {
     background: #fff;
     border-radius: 20px;
@@ -306,6 +337,8 @@
     font-size: 15px;
     color: #D4540C;
 }
+
+/* 17. Mengatur slider gambar kategori */
 .cat-slide {
     overflow: hidden;
     margin: 8px 0 12px;
@@ -323,6 +356,8 @@
     height: 100%;
     object-fit: contain;
 }
+
+/* 18. Mengatur bagian bawah kotak kategori */
 .cat-box-bottom {
     border-top: 1px solid #E2E8F0;
     padding-top: 12px;
@@ -350,6 +385,8 @@
     width: 20px;
     background: #1B2638;
 }
+
+/* 19. Mengatur nama dan deskripsi kategori */
 .cat-foot {
     display: flex;
     align-items: flex-end;
@@ -374,6 +411,8 @@
     padding: 3px 12px;
     border-radius: 999px;
 }
+
+/* 20. Mengatur tombol menuju kategori */
 .cat-go {
     flex: none;
     width: 48px;
@@ -390,6 +429,8 @@
 .categories a:hover .cat-go {
     transform: translateX(4px);
 }
+
+/* 21. Mengatur tampilan langkah pembelian */
 .steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -415,6 +456,8 @@
     color: #1B2638;
     opacity: .8;
 }
+
+/* 22. Memberikan warna berbeda pada setiap langkah */
 .steps > a:nth-child(1) {
     background: #FFD9B3;
 }
@@ -424,6 +467,8 @@
 .steps > a:nth-child(3) {
     background: #BDEBD2;
 }
+
+/* 23. Mengatur wadah dan scroll tabel jadwal */
 .table-box {
     background: #FFFFFF;
     border-radius: 24px;
@@ -443,6 +488,8 @@ table.schedule {
 .schedule col.hour-col {
     width: 150px;
 }
+
+/* 24. Mengatur tampilan judul kolom tabel */
 .schedule th {
     background: #1B2638;
     color: #fff;
@@ -475,6 +522,8 @@ table.schedule {
     background: #F26B1D;
     color: #fff;
 }
+
+/* 25. Mengatur isi dan garis tabel jadwal */
 .schedule td {
     padding: 13px 12px;
     text-align: center;
@@ -491,6 +540,8 @@ table.schedule {
     background: #F7F9FC;
     white-space: nowrap;
 }
+
+/* 26. Memberikan warna pada baris jadwal tertentu */
 .schedule tbody tr:nth-child(even) td {
     background: #F7F9FC;
 }
@@ -508,6 +559,8 @@ table.schedule {
 .schedule tbody tr.current-hour td.today {
     background: #1B2638; color: #fff;
 }
+
+/* 27. Mengatur tampilan bagian ajakan atau CTA */
 .cta {
     background: #F26B1D;
     color: #fff;
@@ -535,6 +588,8 @@ table.schedule {
     background: #0F1826;
     border-color: #0F1826;
 }
+
+/* 28. Mengatur tampilan slider utama */
 .slider {
     position: relative;
     margin-top: 32px;
@@ -554,6 +609,8 @@ table.schedule {
     padding: 40px 80px 56px;
     min-height: 360px;
 }
+
+/* 29. Mengatur teks dan tombol pada slide */
 .slide-text h2 {
     font-size: 44px;
     margin-bottom: 12px;
@@ -571,6 +628,8 @@ table.schedule {
     background: #0F1826;
     border-color: #0F1826;
 }
+
+/* 30. Mengatur susunan produk pada slider */
 .slide-products {
     display: grid;
     gap: 14px;
@@ -593,6 +652,8 @@ table.schedule {
 .slide-products:hover .slide-row-track {
     animation-play-state: paused;
 }
+
+/* 31. Mengatur tampilan kartu produk kecil */
 .mini-card {
     width: 128px;
     flex: none;
@@ -626,6 +687,8 @@ table.schedule {
     font-size: 13px;
     color: #D4540C;
 }
+
+/* 32. Mengatur tombol navigasi slider */
 .slide-arrow {
     position: absolute;
     top: 50%;
@@ -649,6 +712,8 @@ table.schedule {
 .slide-arrow.right {
     right: 18px;
 }
+
+/* 33. Mengatur indikator posisi slide */
 .slide-dots {
     position: absolute;
     left: 0;
@@ -672,6 +737,8 @@ table.schedule {
     width: 32px;
     border-radius: 999px;
 }
+
+/* 34. Mengatur tampilan section berbentuk panel */
 .section.panel {
     padding: 36px;
     margin-top: 56px;
@@ -686,6 +753,8 @@ table.schedule {
 .panel .card {
     border-color: #fff;
 }
+
+/* 35. Mengatur posisi dan lapisan hero */
 .hero {
     position: relative;
     z-index: 5;
@@ -695,6 +764,8 @@ table.schedule {
 .nowrap {
     white-space: nowrap;
 }
+
+/* 36. Mengatur teks yang berganti secara otomatis */
 .rotator {
     display: inline-block;
     color: #FFE08A;
@@ -704,9 +775,13 @@ table.schedule {
     opacity: 0;
     transform: translateY(-14px);
 }
+
+/* 37. Mengatur posisi kotak pencarian */
 .hero-search {
     position: relative;
 }
+
+/* 38. Mengatur daftar saran pencarian */
 .suggest {
     position: absolute;
     left: 0;
@@ -731,6 +806,8 @@ table.schedule {
     background: #F3F6FB;
     outline: none;
 }
+
+/* 39. Mengatur gambar dan teks saran pencarian */
 .suggest-img {
     width: 40px;
     height: 40px;
@@ -758,6 +835,8 @@ table.schedule {
     color: #D4540C;
     white-space: nowrap;
 }
+
+/* 40. Mengatur tombol untuk melihat semua saran */
 .suggest-all {
     width: 100%;
     margin-top: 4px;
@@ -779,6 +858,8 @@ table.schedule {
     padding: 12px;
     color: #5B6577;
 }
+
+/* 41. Mengatur tombol pencarian cepat */
 .quick-chips {
     display: flex;
     flex-wrap: wrap;
@@ -802,6 +883,8 @@ table.schedule {
     border-color: #FFE08A;
     color: #1B2638;
 }
+
+/* 42. Mengatur animasi kartu showcase */
 .tilted-tag {
     animation: tag-float 4.8s ease-in-out infinite;
     transition: rotate .25s, scale .25s, box-shadow .25s;
@@ -826,15 +909,21 @@ table.schedule {
     opacity: .75;
     transform: none;
 }
+
+/* 43. Membuat animasi kartu mengambang */
 @keyframes tag-float {
     0%, 100% { translate: 0 0; }
     50%      { translate: 0 -12px; }
 }
+
+/* 44. Mengatur tampilan teks khusus pada ticker */
 .ticker-track span.msg {
     background: transparent;
     color: #fff;
     padding: 4px 8px;
 }
+
+/* 45. Mengatur ulang tampilan informasi jadwal piket */
 .duty {
     display: flex;
     align-items: center;
@@ -850,6 +939,8 @@ table.schedule {
     margin-top: 10px;
     font-size: 15px;
 }
+
+/* 46. Mengatur variasi ukuran dan warna tombol */
 .btn.small {
     height: 44px;
     padding: 0 20px;
@@ -863,6 +954,8 @@ table.schedule {
     background: #0F1826;
     border-color: #0F1826;
 }
+
+/* 47. Mengatur tampilan modal atau jendela pop-up */
 .modal {
     border: 0;
     border-radius: 28px;
@@ -879,9 +972,13 @@ table.schedule {
 .modal[open] {
     animation: modal-in .25s ease;
 }
+
+/* 48. Membuat animasi kemunculan modal */
 @keyframes modal-in {
     from { opacity: 0; transform: translateY(16px) scale(.98); }
 }
+
+/* 49. Mengatur bagian judul modal */
 .modal-head {
     display: flex;
     align-items: center;
@@ -892,6 +989,8 @@ table.schedule {
 .modal-head h2 {
     font-size: 28px;
 }
+
+/* 50. Mengatur tombol penutup modal */
 .dialog-close {
     width: 44px;
     height: 44px;
@@ -906,6 +1005,8 @@ table.schedule {
 .dialog-close:hover {
     background: #F26B1D;
 }
+
+/* 51. Mengatur informasi lokasi jadwal */
 .schedule-place {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -938,6 +1039,8 @@ table.schedule {
     font-size: 14px;
     color: #5B6577;
 }
+
+/* 52. Mengatur ulang susunan langkah pembelian */
 .steps {
     position: relative;
 }
@@ -956,6 +1059,8 @@ table.schedule {
 .steps p {
     flex: 1;
 }
+
+/* 53. Mengatur tombol pada setiap langkah */
 .step-go {
     display: inline-flex;
     align-items: center;
@@ -979,6 +1084,8 @@ table.schedule {
 .steps .num {
     transition: transform .3s;
 }
+
+/* 54. Menambahkan tanda panah antar langkah */
 .steps > a:not(:last-child)::after {
     content: "→";
     position: absolute;
@@ -996,9 +1103,13 @@ table.schedule {
     font-weight: 800;
     font-size: 15px;
 }
+
+/* 55. Mengatur jarak scroll menuju bagian lokasi */
 #lokasi {
     scroll-margin-top: 90px;
 }
+
+/* 56. Mengatur tampilan informasi lokasi */
 .location {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1014,6 +1125,8 @@ table.schedule {
     align-items: flex-start;
     gap: 14px;
 }
+
+/* 57. Mengatur label dan judul lokasi */
 .location-pin {
     background: #FFE08A;
     padding: 4px 14px;
@@ -1024,6 +1137,8 @@ table.schedule {
 .location-info h3 {
     font-size: 30px;
 }
+
+/* 58. Mengatur daftar informasi lokasi */
 .location-facts {
     list-style: none;
     display: grid;
@@ -1044,6 +1159,8 @@ table.schedule {
     font-size: 13px;
     color: #5B6577;
 }
+
+/* 59. Mengatur tampilan peta lokasi */
 .location-map {
     position: relative;
     min-height: 340px;
@@ -1056,9 +1173,13 @@ table.schedule {
     height: 100%;
     border: 0;
 }
+
+/* 60. Mengatur jarak antarparagraf footer */
 .footer p + p {
     margin-top: 10px;
 }
+
+/* 61. Mengurangi animasi sesuai preferensi pengguna */
 @media (prefers-reduced-motion: reduce) {
     .tilted-tag, .modal[open], .slide-row-track, .cat-strip-track {
         animation: none;

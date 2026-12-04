@@ -1,3 +1,4 @@
+/* 1. Mengatur font, warna, dan tampilan dasar website */
 :root {
   --font-heading: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -18,6 +19,8 @@ body {
     background: #F3F6FB;
     -webkit-font-smoothing: antialiased;
 }
+
+/* 2. Mengatur tampilan elemen HTML */
 a {
     color: inherit;
     text-decoration: none;
@@ -35,10 +38,14 @@ h1, h2, h3, h4 {
     line-height: 1.1;
     font-weight: 800;
 }
+
+/* 3. Memberikan tanda fokus pada elemen */
 :focus-visible {
     outline: 3px solid #F26B1D;
     outline-offset: 3px;
 }
+
+/* 4. Mengatur lebar dan posisi konten */
 .container {
     max-width: 1440px;
     margin: 0 auto;
@@ -47,9 +54,13 @@ h1, h2, h3, h4 {
 @media (min-width: 1800px) {
     .container { max-width: 1600px; }
 }
+
+/* 5. Mengatur warna teks tambahan */
 .muted {
     color: #5B6577;
 }
+
+/* 6. Mengatur warna setiap kategori produk */
 .cat-snack .card-image, .cat-snack .detail-img, .cat-snack .detail-image, .cat-snack .badge,
 .cat-snack.tilted-tag, .cat-snack.slide, .categories a.cat-snack {
     background: #FFE08A;
@@ -71,6 +82,8 @@ h1, h2, h3, h4 {
 .cat-minuman.tilted-tag .price-tag::before, .cat-minuman .detail-img .price-tag::before, .cat-minuman .detail-image .price-tag::before {
     background: #B5E0F7;
 }
+
+/* 7. Mengatur tampilan dan efek tombol */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -93,6 +106,8 @@ h1, h2, h3, h4 {
     border-color: #D4540C;
     transform: translateY(-2px);
 }
+
+/* 8. Mengatur variasi tombol */
 .btn.outline {
     background: transparent;
     color: #fff;
@@ -115,6 +130,8 @@ h1, h2, h3, h4 {
     padding: 0 20px;
     font-size: 15px;
 }
+
+/* 9. Mengatur tampilan label harga */
 .price-tag {
     position: relative;
     display: inline-block;
@@ -147,6 +164,8 @@ h1, h2, h3, h4 {
     height: 14px;
     margin-top: -7px;
 }
+
+/* 10. Mengatur tampilan badge atau label */
 .badge {
     display: inline-block;
     background: #FFE08A;
@@ -156,11 +175,15 @@ h1, h2, h3, h4 {
     padding: 3px 14px;
     border-radius: 999px;
 }
+
+/* 11. Menyusun kartu produk menjadi empat kolom */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
 }
+
+/* 12. Mengatur tampilan dan efek kartu produk */
 .card {
     display: flex;
     flex-direction: column;
@@ -174,6 +197,8 @@ h1, h2, h3, h4 {
     transform: translateY(-6px);
     border-color: #1B2638;
 }
+
+/* 13. Mengatur ukuran dan posisi gambar produk */
 .card-image {
     height: 170px;
     display: grid;
@@ -186,6 +211,8 @@ h1, h2, h3, h4 {
     height: 150px;
     object-fit: contain;
 }
+
+/* 14. Mengatur isi kartu produk */
 .card-body {
     padding: 18px 20px 22px;
     display: flex;
@@ -200,9 +227,13 @@ h1, h2, h3, h4 {
 .card-body .price-tag {
     margin-top: auto;
 }
+
+/* 15. Mengatur jarak antarbagian website */
 .section {
     padding: 64px 0 0;
 }
+
+/* 16. Mengatur posisi judul dan tautan section */
 .section-title {
     display: flex;
     align-items: baseline;
@@ -219,6 +250,8 @@ h1, h2, h3, h4 {
     color: #D4540C;
     border-bottom: 2px solid currentColor;
 }
+
+/* 17. Mengatur tampilan ketika tidak ada data */
 .empty {
     grid-column: 1 / -1;
     background: #fff;
@@ -233,6 +266,8 @@ h1, h2, h3, h4 {
     font-size: 30px;
     margin: 8px 0;
 }
+
+/* 18. Mengatur animasi kemunculan elemen */
 .reveal {
     opacity: 0;
     transform: translateY(32px);
@@ -243,6 +278,8 @@ h1, h2, h3, h4 {
     opacity: 1;
     transform: none;
 }
+
+/* 19. Mengurangi animasi sesuai preferensi pengguna */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

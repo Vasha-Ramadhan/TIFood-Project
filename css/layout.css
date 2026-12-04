@@ -1,3 +1,4 @@
+/* Mengatur tampilan navigasi utama agar tetap berada di atas saat halaman digulir */
 .topbar {
     background: #FFFFFF;
     position: sticky;
@@ -5,6 +6,8 @@
     z-index: 20;
     border-bottom: 1px solid #DCE3EE;
 }
+
+/* Mengatur posisi dan jarak isi navigasi */
 .topbar .container {
     display: flex;
     align-items: center;
@@ -12,16 +15,22 @@
     height: 76px;
     gap: 16px;
 }
+
+/* Mengatur ukuran logo pada bagian navigasi */
 .logo {
     height: 46px;
     width: auto;
 }
+
+/* Mengatur susunan menu navigasi */
 .topbar nav {
     position: relative;
     display: flex;
     align-items: center;
     gap: 6px;
 }
+
+/* Mengatur tampilan setiap tautan menu navigasi */
 .topbar nav a {
     position: relative;
     z-index: 1;
@@ -31,12 +40,18 @@
     color: #5B6577;
     transition: color .3s;
 }
+
+/* Mengubah warna teks menu saat kursor diarahkan ke menu */
 .topbar nav a:hover {
     color: #1B2638;
 }
+
+/* Mengatur warna teks pada menu yang sedang aktif */
 .topbar nav a.active {
     color: #1B2638;
 }
+
+/* Membuat elemen berbentuk kapsul sebagai penanda menu */
 .nav-pill {
     position: absolute;
     top: 0;
@@ -44,15 +59,21 @@
     background: #F26B1D;
     border-radius: 999px;
 }
+
+/* Memberikan efek perpindahan yang halus pada penanda menu */
 .nav-pill.ready {
     transition: transform .35s ease, width .35s ease;
 }
+
+/* Mengatur tampilan utama bagian footer */
 .footer {
     background: #1B2638;
     color: #CBD5E1;
     margin-top: 72px;
     border-radius: 48px 48px 0 0;
 }
+
+/* Mengatur tata letak isi footer menggunakan grid */
 .footer-body {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -60,6 +81,8 @@
     padding-top: 56px;
     padding-bottom: 36px;
 }
+
+/* Mengatur ukuran dan tampilan logo pada footer */
 .footer-logo {
     height: 48px;
     width: auto;
@@ -68,18 +91,26 @@
     padding: 6px 14px;
     margin-bottom: 16px;
 }
+
+/* Mengatur tampilan judul pada footer */
 .footer h4 {
     color: #fff;
     font-size: 22px;
     margin-bottom: 12px;
 }
+
+/* Mengatur tampilan tautan pada footer */
 .footer a {
     display: block;
     margin-bottom: 8px;
 }
+
+/* Mengubah warna tautan footer saat kursor diarahkan */
 .footer a:hover {
     color: #F26B1D;
 }
+
+/* Mengatur bagian paling bawah footer */
 .footer-bottom {
     border-top: 1px solid #334155;
     text-align: center;
@@ -87,11 +118,15 @@
     font-size: 15px;
     color: #94A3B8;
 }
+
+/* Mengatur susunan ikon media sosial */
 .social {
     display: flex;
     gap: 12px;
     margin-top: 18px;
 }
+
+/* Mengatur bentuk dan ukuran tombol media sosial */
 .footer .social a {
     display: grid;
     place-items: center;
@@ -102,11 +137,15 @@
     border: 2px solid #94A3B8;
     color: #CBD5E1;
 }
+
+/* Mengubah warna tombol media sosial saat diarahkan kursor */
 .footer .social a:hover {
     background: #F26B1D;
     border-color: #F26B1D;
     color: #fff;
 }
+
+/* Mengatur ukuran dan bentuk ikon SVG media sosial */
 .social svg {
     width: 22px;
     height: 22px;
