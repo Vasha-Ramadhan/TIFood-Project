@@ -34,7 +34,7 @@ function renderLayout(page) {
         '<div class="container footer-body">' +
             "<div>" +
                 '<img class="footer-logo" src="img/logo.png" alt="TIFood">' +
-                "<p>Stan jajan di Gedung TI Polije, dikelola POTI.</p>" +
+                "<p>Stan jajan di Gedung TI Polije, dikelola HMJTI.</p>" +
                 renderSocialIcons() +
             "</div>" +
             "<div><h4>Menu</h4>" +

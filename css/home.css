@@ -1220,8 +1220,16 @@ table.schedule {
     gap: 10px;
 }
 .location-points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 15px;
     font-weight: 600;
+}
+.point-icon {
+    flex: none;
+    width: 26px;
+    text-align: center;
 }
 
 /* 60. Mengatur jarak antarparagraf footer */

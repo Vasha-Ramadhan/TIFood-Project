@@ -346,7 +346,10 @@ function setupScheduleDialog () {
 function renderLocationPhoto () {
     let points = "";
     for (let i = 0; i < shop.photoPoints.length; i++) {
-        points += "<li>" + escapeHtml(shop.photoPoints[i]) + "</li>";
+        const item = shop.photoPoints[i];
+        const cut = item.indexOf(" ");
+        points += '<li><span class="point-icon">' + escapeHtml(item.slice(0, cut)) + "</span>" +
+                "<span>" + escapeHtml(item.slice(cut + 1)) + "</span></li>";
     }
     document.getElementById("location-photo").innerHTML =
         '<img src="' + shop.photo + '" alt="Foto stan TIFood di ' + escapeHtml(shop.building) + '" loading="lazy">' +

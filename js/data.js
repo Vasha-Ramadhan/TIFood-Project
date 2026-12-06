@@ -7,18 +7,18 @@ const shop = {
     // Lokasi stan
     building : "Gedung TI Polije",
     spot     : "Lantai 1, dekat pintu masuk",
-    manager  : "POTI",
+    manager  : "HMJTI",
     address  : "Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
     mapsQuery: "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember",
     mapsUrl  : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A",
     photo    : "img/stan-tifood.png",
     photoTitle   : "Ini tampilan stan kami",
-    photoCaption : "Stan TIFood ada di lobi Gedung TI Polije lantai 1, dekat pintu masuk. Mampir di sela kuliah, atau tanya langsung ke penjaga stan kalau butuh bantuan.",
+    photoCaption : "Cari meja dengan banner TIFood di sebelah kiri pintu masuk, lalu sebutkan pesananmu ke penjaga stan dan bayar di tempat. Mau memastikan stok masih ada? Chat penjaga lewat WhatsApp sebelum datang.",
     photoPoints  : [
-        "📍 Gedung TI Polije, lantai 1, dekat pintu masuk",
-        "🕗 Senin–Jumat, 08.00–16.00",
-        "🍙 Tersedia makanan, minuman, dan snack",
-        "👥 Dikelola oleh POTI"
+    "📍 Gedung TI Polije, lantai 1, dekat pintu masuk",
+    "🕗 Senin–Jumat, 08.00–16.00",
+    "🍙 Tersedia makanan, minuman, dan snack",
+    "👥 Dikelola oleh HMJTI"
 ]};
 
 // Kalimat ajakan di pita berjalan (di antara kalimat ini akan diselipkan produk)
@@ -43,7 +43,7 @@ const shiftSchedule = [
     { time: "10.00–11.00", monday: "Radis",       tuesday: "Rafli",  wednesday: "Rizky",    thursday: "Auliya",  friday: "Hanum"  },
     { time: "11.00–12.00", monday: "Indra",       tuesday: "Alya",   wednesday: "Fitriyah", thursday: "Tristan", friday: "Neta"   },
     { time: "12.00–13.00", monday: "Yuke",        tuesday: "Rifda",  wednesday: "Yafie",    thursday: "Lyra",    friday: "Bambang"},
-    { time: "13.00–14.00", monday: "Agnes",       tuesday: "-",      wednesday: "Widy",     thursday: "Gadis",   friday: "Ahmad"  },
+    { time: "13.00–14.00", monday: "Agnes",       tuesday: "Wardah", wednesday: "Widy",     thursday: "Gadis",   friday: "Ahmad"  },
     { time: "14.00–15.00", monday: "Rasya, John", tuesday: "Fitri",  wednesday: "Amelia",   thursday: "Sava",    friday: "Aldi"   },
     { time: "15.00–16.00", monday: "Diva",        tuesday: "Lany",   wednesday: "Lidya",    thursday: "Feby",    friday: "Wardah" }
 ];
