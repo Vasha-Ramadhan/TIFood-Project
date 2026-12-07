@@ -15,7 +15,7 @@ function renderSocialIcons() {
     return '<div class="social">' + results + "</div>";
 }
 
-// #navbar #footer //
+// #membuat navbar dan footer //
 function renderLayout(page) {
     const atLocation = (page === "home" && location.hash === "#lokasi");
     document.getElementById("topbar").innerHTML =
@@ -66,7 +66,6 @@ function moveNavPill () {
     pill.style.height = "3px";
     pill.style.transform = "translate(" + (active.offsetLeft + padX) + "px, " + (active.offsetTop + active.offsetHeight - 8) + "px)";
 }
-
 function setupNavPill () {
     moveNavPill();
     const enable = function () {
