@@ -138,26 +138,6 @@ function setupSuggestions () {
     });
 }
 
-/* ---------- Pita berjalan: kalimat ajakan diselingi produk ---------- */
-function renderTicker () {
-    let withPhoto = products.filter(function (p) { return p.image; });
-    if (withPhoto.length < 8) withPhoto = products;
-    const step = Math.max(1, Math.floor(withPhoto.length / (tickerMessages.length * 2)));
-
-    let oneRound = "";
-    let productIndex = 0;
-    for (let i = 0; i < tickerMessages.length; i++) {
-        oneRound += '<span class="msg">' + escapeHtml(tickerMessages[i]) + "</span>";
-        for (let k = 0; k < 2; k++) {
-            const p = withPhoto[productIndex % withPhoto.length];
-            productIndex += step;
-            const photo = p.image ? '<img src="' + escapeHtml(p.image) + '" alt="" loading="lazy">' : "";
-            oneRound += "<span>" + photo + escapeHtml(p.name) + " " + formatRupiah(p.price) + "</span>";
-        }
-    }
-    document.getElementById("ticker").innerHTML = oneRound + oneRound;
-}
-
 /* ---------- Kartu kecil "yang jaga sekarang" ---------- */
 function renderDuty (day, hour) {
     let title = "";

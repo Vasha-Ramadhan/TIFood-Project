@@ -171,54 +171,6 @@
     animation-delay: -3.2s;
 }
 
-/* 10. Mengatur tampilan ticker atau teks berjalan */
-.ticker {
-    background: #566170;
-    color: #fff;
-    overflow: hidden;
-}
-.ticker-track {
-    display: flex;
-    gap: 14px;
-    width: max-content;
-    padding: 14px 0;
-    animation: ticker-scroll 60s linear infinite;
-}
-.ticker-track span {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 20px;
-    white-space: nowrap;
-    color: #1B2638;
-    background: #FFE08A;
-    padding: 4px 18px 4px 6px;
-    border-radius: 999px;
-}
-.ticker-track span img {
-    width: 34px;
-    height: 34px;
-    max-width: 34px;
-    flex: none;
-    object-fit: contain;
-    background: #fff;
-    border-radius: 50%;
-    padding: 3px;
-}
-
-/* 11. Mengatur variasi warna ticker */
-.ticker-track span:nth-child(4n+2) {
-    background: #BDEBD2;
-}
-.ticker-track span:nth-child(4n+3) {
-    background: #B5E0F7;
-}
-.ticker-track span:nth-child(4n) {
-    background: #FFC2D6;
-}
-
 /* 12. Membuat animasi teks berjalan */
 @keyframes ticker-scroll {
     to {
@@ -921,13 +873,6 @@ table.schedule {
 @keyframes tag-float {
     0%, 100% { translate: 0 0; }
     50%      { translate: 0 -12px; }
-}
-
-/* 44. Mengatur tampilan teks khusus pada ticker */
-.ticker-track span.msg {
-    background: transparent;
-    color: #fff;
-    padding: 4px 8px;
 }
 
 /* 45. Mengatur ulang tampilan informasi jadwal piket */

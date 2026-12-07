@@ -21,16 +21,6 @@ const shop = {
     "👥 Dikelola oleh HMJTI"
 ]};
 
-// Kalimat ajakan di pita berjalan (di antara kalimat ini akan diselipkan produk)
-const tickerMessages = [
-    "Lapar habis praktikum? Mampir ke TIFood, yuk! 🍜",
-    "📍 Gedung TI lantai 1, dekat pintu masuk",
-    "Snack mulai Rp 500, kantong mahasiswa aman 💸",
-    "☕ Ngopi dulu sebelum kelas siang",
-    "⏰ Buka Senin–Jumat, 08.00–16.00",
-    "💬 Mau tanya stok? Chat penjaga via WhatsApp"
-];
-
 const social = {
     instagram : "https://www.instagram.com/hmjti_polije",
     youtube : "https://www.youtube.com/@hmjti_polije",
