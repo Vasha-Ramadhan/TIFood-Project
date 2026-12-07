@@ -1,7 +1,9 @@
+//jadwal hari beranda
 const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const dayKeyByIndex = ["", "monday", "tuesday", "wednesday", "thursday", "friday", ""];
 const weekdayKeys = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 
+//beranda #pemanggil semua nagian//
 function renderHome () {
     const now = nowWIB();
     const day = now.getDay();
@@ -70,6 +72,7 @@ function renderHero () {
     setupSuggestions();
 }
 
+// kata-berganti 
 function setupRotator () {
     const el = document.getElementById("rotator");
     const words = ["ngemil", "makan ", "minum", "ngopi"];
@@ -270,13 +273,13 @@ function setupCategorySlide (box, picks, interval, delay) {
 }
 
 
-/* ---------- Cara beli: tiap langkah bisa diklik ---------- */
+// Cara beli: tiap langkah bisa diklik //
 function renderSteps () {
     document.getElementById("step-whatsapp").href = whatsappLink("Halo, saya mau tanya stok di TIFood");
     document.getElementById("step-place").textContent = shop.building + " " + shop.spot.toLowerCase();
 }
 
-/* ---------- Jadwal piket lengkap (di dalam pop-up) ---------- */
+// Jadwal piket lengkap (di dalam pop-up) //
 function renderSchedule (day, hour) {
     const dayKey = dayKeyByIndex[day];
     let rows = "";
@@ -306,6 +309,7 @@ function renderSchedule (day, hour) {
         '<a class="btn small" href="' + mapsLink() + '" target="_blank" rel="noopener">📍 Buka di Google Maps</a>';
 }
 
+// pop up jadwal buka-tutup //
 function setupScheduleDialog () {
     const dialog = document.getElementById("schedule-dialog");
     const openButton = document.getElementById("open-schedule");
@@ -321,7 +325,7 @@ function setupScheduleDialog () {
     });
 }
 
-/* ---------- Lokasi stan ---------- */
+//  Lokasi stan //
 
 function renderLocationPhoto () {
     let points = "";
@@ -340,6 +344,7 @@ function renderLocationPhoto () {
         "</div>";
 }
 
+// #lokasi #peta #alamat //
 function renderLocation () {
     document.getElementById("location").innerHTML =
         '<div class="location-info">' +
@@ -358,6 +363,7 @@ function renderLocation () {
         "</div>";
 }
 
+// #harga-termurah// 
 function lowestPrice () {
     let cheapest = products[0].price;
     for (let i = 0; i < products.length; i++) {

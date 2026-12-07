@@ -1,12 +1,15 @@
+//waktu WIB//
 function nowWIB () {
     const d = new Date();
     return new Date(d.getTime() + (d.getTimezoneOffset() + 7 * 60) * 60000);
 }
 
+ // format rupiah//
 function formatRupiah (amount) {
     return "Rp " + amount.toLocaleString("id-ID");
 }
 
+//keamanan //
 function escapeHtml (text) {
     return String(text)
         .replace(/&/g, "&amp;")
@@ -15,6 +18,7 @@ function escapeHtml (text) {
         .replace(/"/g, "&quot;");
 }
 
+//link whatsApp
 function whatsappLink (message) {
     let number = shop.whatsapp.replace(/\D/g, "");
     if (number.startsWith("0")) number = "62" + number.slice(1);
@@ -23,11 +27,13 @@ function whatsappLink (message) {
     return url;
 }
 
+//link Googlemaps
 function mapsLink () {
     if (shop.mapsUrl) return shop.mapsUrl;
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(shop.mapsQuery);
 }
 
+//gambar   
 function productImage (product) {
     if (product.image) {
         return '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" loading="lazy">';
@@ -39,6 +45,7 @@ function categoryClass (product) {
     return "cat-" + product.category.toLowerCase();
 }
 
+//kartu produk
 function productCard (p) {
     return '<a class="card ' + categoryClass(p) + '" href="product-detail.html?id=' + p.id + '">' +
         '<div class="card-image">' + productImage(p) + "</div>" +
@@ -52,6 +59,7 @@ function productCard (p) {
         "</div></a>";
 }
 
+//cari nama  produk// 
 function findProduct(name) {
     for (let i = 0; i < products.length; i++) {
         if (products[i].name === name) return products[i];
@@ -59,6 +67,7 @@ function findProduct(name) {
     return null;
 }
 
+//animasi muncul saat digeser//
 function setupReveal(selector) {
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

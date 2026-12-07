@@ -1,3 +1,4 @@
+// FILE data.js  #data #edit-di-sini #harga #jadwal #produk #info-stan
 const shop = {
     openTime : "08.00",
     closeTime : "16.00",
@@ -21,12 +22,14 @@ const shop = {
     "👥 Dikelola oleh HMJTI"
 ]};
 
+// #sosmed #link
 const social = {
     instagram : "https://www.instagram.com/hmjti_polije",
     youtube : "https://www.youtube.com/@hmjti_polije",
     tiktok : "https://www.tiktok.com/@hmjti_polije"
 };
 
+// #jadwal-piket #jam #hari
 const shiftSchedule = [
     { time: "08.00–09.00", monday: "Kiswa",       tuesday: "Aya",    wednesday: "Fatim",    thursday: "Rico",    friday: "Lily"   },
     { time: "09.00–10.00", monday: "Aisyah",      tuesday: "Salsa",  wednesday: "Rianty",   thursday: "Rendra",  friday: "Jakik"  },
@@ -38,6 +41,7 @@ const shiftSchedule = [
     { time: "15.00–16.00", monday: "Diva",        tuesday: "Lany",   wednesday: "Lidya",    thursday: "Feby",    friday: "Wardah" }
 ];
 
+// #semua produk
 const products = [
     // ----- Snack -----
     { name: "Sari Gandum",          category: "Snack", price: 3000, image: "img/sari-gandum.png", emoji: "🍪", specs: ["Biskuit sandwich gandum isi krim", "Kemasan saku, praktis dibawa", "Cocok untuk camilan di sela kuliah"] },
@@ -130,8 +134,10 @@ for (let i = 0; i < products.length; i++) {
     products[i].id = products[i].name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+// #produk-populer #nama-harus-sama
 const favoriteNames = ["Oreo Mini", "Onigiri", "You C1000", "Pop Mie Soto"];
 
+// #banner beranda
 const homeBanners = [
     { title: "Snack mulai Rp 500", text: "Puluhan pilihan camilan: biskuit, keripik, wafer, sampai permen.",
         button: "Lihat snack", link: "catalog.html?category=Snack", category: "Snack", color: "cat-snack" },

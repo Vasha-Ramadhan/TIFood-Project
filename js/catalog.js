@@ -1,3 +1,6 @@
+
+// FILE catalog.js  #katalog #pencarian #filter #urutan #riwayat
+// #pencarian #cocok-kata
 function matchesProduct(p, keyword) {
     const tokens = keyword.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (tokens.length === 0) return true;
@@ -125,6 +128,7 @@ function renderCatalog() {
         addHistory(searchInput.value);
     });
 
+    // #riwayat #klik #hapus
     if (historyEl) {
         historyEl.addEventListener("click", function (e) {
             if (e.target.id === "history-clear") { saveHistory([]); renderHistory(); return; }

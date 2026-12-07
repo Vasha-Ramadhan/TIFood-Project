@@ -1,3 +1,4 @@
+// FILE layout.js  #navbar #footer #semua-halaman //
 const socialIcons = {
     instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     youtube: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
@@ -14,6 +15,7 @@ function renderSocialIcons() {
     return '<div class="social">' + results + "</div>";
 }
 
+// #navbar #footer //
 function renderLayout(page) {
     const atLocation = (page === "home" && location.hash === "#lokasi");
     document.getElementById("topbar").innerHTML =
@@ -48,6 +50,7 @@ function renderLayout(page) {
         '<div class="footer-bottom">© ' + new Date().getFullYear() + ' TIFood </div>';
 }
 
+// #navbar #garis-oranye #posisi //
 function moveNavPill () {
     const nav = document.querySelector(".topbar nav");
     const pill = nav.querySelector(".nav-pill");
@@ -76,6 +79,7 @@ function setupNavPill () {
     window.addEventListener("load", moveNavPill);
 }
 
+// #scroll #lokasi
 function scrollToLocation (smooth) {
     const section = document.getElementById("lokasi");
     if (!section) return;
@@ -86,6 +90,7 @@ function scrollToLocation (smooth) {
     root.style.scrollBehavior = "";
 }
 
+// #menu-aktif #scroll #lokasi
 function setupLocationNav () {
     const section = document.getElementById("lokasi");
     const homeLink = document.getElementById("nav-home");
