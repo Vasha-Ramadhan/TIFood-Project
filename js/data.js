@@ -9,7 +9,7 @@ const shop = {
     spot     : "Lantai 1, dekat pintu masuk",
     manager  : "HMJTI",
     address  : "Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
-    mapsQuery: "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember",
+    mapsQuery: "Politeknik Negeri Jember, Jl. Mastrip No.164, Jember -8.157561214017807, 113.7227808684094",
     mapsUrl  : "https://maps.app.goo.gl/iBbUytGyRJ6w3di4A",
     photo    : "img/stan-tifood.png",
     photoTitle   : "Ini tampilan stan kami",
