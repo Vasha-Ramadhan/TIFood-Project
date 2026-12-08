@@ -1,4 +1,7 @@
-/* 1. Mengatur tampilan tombol kembali */
+/* FILE detail.css  #detail-produk #spesifikasi */
+/* Gaya khusus halaman detail produk (product-detail.html). */
+
+/* #tombol-kembali: mengatur tampilan tombol kembali */
 .back-link {
     display: inline-flex;
     align-items: center;
@@ -14,7 +17,7 @@
     color: #fff;
 }
 
-/* 2. Mengatur tata letak bagian detail produk */
+/* #detail #tata-letak: mengatur tata letak bagian detail produk */
 .detail {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -22,7 +25,7 @@
     align-items: stretch;
 }
 
-/* 3. Mengatur tampilan gambar detail produk */
+/* #detail #gambar: mengatur tampilan gambar detail produk */
 .detail-img, .detail-image {
     border-radius: 36px;
     min-height: 460px;
@@ -39,7 +42,7 @@
     object-fit: contain;
 }
 
-/* 4. Mengatur posisi label harga pada gambar */
+/* #detail #label-harga: mengatur posisi label harga pada gambar */
 .detail-img .price-tag, .detail-image .price-tag {
     position: absolute;
     left: 28px;
@@ -47,7 +50,7 @@
     transform: rotate(-4deg);
 }
 
-/* 5. Mengatur tampilan informasi detail produk */
+/* #detail #info: mengatur tampilan informasi detail produk */
 .detail-body {
     background: #FFFFFF;
     border-radius: 36px;
@@ -58,7 +61,7 @@
     justify-content: center;
 }
 
-/* 6. Mengatur judul dan subjudul detail produk */
+/* #detail #judul: mengatur judul dan subjudul detail produk */
 .detail-body h1 {
     font-size: 44px;
     margin: 14px 0 8px;
@@ -69,7 +72,7 @@
     margin: 24px 0 12px;
 }
 
-/* 7. Mengatur daftar spesifikasi produk */
+/* #detail #spesifikasi: mengatur daftar spesifikasi produk */
 .specs {
     list-style: none;
     display: grid;
@@ -83,7 +86,7 @@
     font-size: 18px;
 }
 
-/* 8. Membuat tanda centang pada spesifikasi */
+/* #detail #spesifikasi #centang: membuat tanda centang pada spesifikasi */
 .specs li::before {
     content: "✓";
     flex: none;
@@ -99,12 +102,12 @@
     margin-top: 2px;
 }
 
-/* 9. Mengatur jarak tombol pada detail produk */
+/* #detail #tombol: mengatur jarak tombol pada detail produk */
 .detail-body .btn {
     margin-top: 4px;
 }
 
-/* 10. Mengatur catatan pembelian produk */
+/* #detail #catatan-beli: mengatur catatan pembelian produk */
 .buy-note {
     margin-top: 14px;
     color: #5B6577;

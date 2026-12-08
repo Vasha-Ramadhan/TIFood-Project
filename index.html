@@ -1,23 +1,39 @@
 <!DOCTYPE html>
+<!-- FILE index.html  #beranda #hero #slider #kategori #cara-beli #lokasi #jadwal-piket -->
+<!-- Halaman beranda. Sebagian besar isinya dibuat JavaScript (renderHome di js/home.js); tag #diisi-js menandai elemen yang sengaja kosong di sini. -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beranda · TIFood</title>
+
+    <!-- #font #google-fonts: font Baloo 2 (judul) dan DM Sans (teks) dari Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <meta name="description" content="TIFood, stan jajanan kampus: snack, makanan, dan minuman. Cek harga, jadwal piket, dan status buka stan di sini.">
+
+    <!-- #css #urutan-muat: base.css (dasar) dimuat lebih dulu, responsive.css paling akhir supaya bisa menimpa aturan lain -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+
+    <!-- #navbar #diisi-js: navbar dibuat oleh renderLayout() di js/layout.js -->
     <header class = "topbar" id = "topbar"></header>
     <main>
+
+        <!-- #hero #diisi-js: status buka/tutup, judul, kotak cari, dan kartu miring (renderHero) -->
         <section class = "hero" id = "hero"></section>
         <div class = "container">
+
+            <!-- #slider #banner #diisi-js: banner slider (renderSlider di js/slider.js) -->
             <section class = "slider" id = "slider" aria-label = "Banner TIFood"></section>
+
+            <!-- #piket #yang-jaga-sekarang #diisi-js: kartu penjaga hari ini (renderDuty) -->
             <section class = "duty" id = "duty"></section>
+
+            <!-- #kategori #mau-jajan-apa: tiga kartu kategori Snack, Makanan, Minuman; kartunya dibuat renderCategories() -->
             <section class = "section">
                 <div class = "section-title">
                     <h2>Mau Jajan Apa?</h2>
@@ -25,6 +41,7 @@
                 <div class = "categories" id = "categories"></div>
             </section>
 
+            <!-- #cara-beli #3-langkah: tiga langkah cara beli; tautan WhatsApp dan nama tempat diisi renderSteps() -->
             <section class="section">
                 <div class="section-title"><h2>Cara beli di TIFood</h2></div>
                 <div class="steps">
@@ -49,12 +66,18 @@
                 </div>
             </section>
 
+            <!-- #lokasi #foto-stan #peta: bagian lokasi stan, tujuan tautan #lokasi di navbar -->
             <section class="section" id="lokasi">
                 <div class="section-title"><h2>Lokasi stan</h2></div>
+
+                <!-- #foto-stan #diisi-js: foto stan, keterangan, dan poin singkat (renderLocationPhoto) -->
                 <div class="location-photo" id="location-photo"></div>
+
+                <!-- #info-lokasi #peta #diisi-js: info lokasi dan peta Google (renderLocation) -->
                 <div class="location" id="location"></div>
             </section>
 
+            <!-- #cta #whatsapp: ajakan bertanya lewat WhatsApp; tautan tombolnya diisi renderHome() -->
             <section class="cta">
                 <div>
                     <h2>Ada yang mau ditanyakan?</h2>
@@ -64,6 +87,7 @@
         </div>
     </main>
 
+    <!-- #popup #jadwal-piket: pop-up jadwal piket lengkap; dibuka dari kartu penjaga, tabelnya diisi renderSchedule() -->
     <dialog class="modal" id="schedule-dialog" aria-labelledby="schedule-title">
         <div class="modal-head">
             <h2 id="schedule-title">Jadwal piket TIFood</h2>
@@ -79,14 +103,18 @@
         </div></div>
     </dialog>
 
+    <!-- #footer #diisi-js: footer dibuat oleh renderLayout() -->
     <footer class="footer" id="footer"></footer>
 
+    <!-- #script #urutan-muat: data.js dimuat paling dulu karena dipakai oleh semua file JS di bawahnya -->
     <script src="js/data.js"></script>
     <script src="js/helpers.js"></script>
     <script src="js/layout.js"></script>
     <script src="js/shop-status.js"></script>
     <script src="js/slider.js"></script>
     <script src="js/home.js"></script>
+
+    <!-- #script #jalankan-halaman: pasang navbar dan footer, gambar isi beranda, aktifkan animasi muncul-saat-scroll, lalu lompat ke Lokasi kalau URL berakhiran #lokasi -->
     <script>
         renderLayout("home");
         renderHome();

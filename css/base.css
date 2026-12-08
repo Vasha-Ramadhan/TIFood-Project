@@ -1,4 +1,7 @@
-/* 1. Mengatur font, warna, dan tampilan dasar website */
+/* FILE base.css  #dasar #variabel #tombol #kartu-produk #semua-halaman */
+/* Gaya dasar yang dipakai semua halaman: font, warna, tombol, kartu produk, dan animasi. */
+
+/* #variabel #font #warna #dasar: mengatur font, warna, dan tampilan dasar website */
 :root {
   --font-heading: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -20,7 +23,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 2. Mengatur tampilan elemen HTML */
+/* #reset #elemen-html: mengatur tampilan elemen HTML */
 a {
     color: inherit;
     text-decoration: none;
@@ -39,13 +42,13 @@ h1, h2, h3, h4 {
     font-weight: 800;
 }
 
-/* 3. Memberikan tanda fokus pada elemen */
+/* #fokus #aksesibilitas: memberikan tanda fokus pada elemen */
 :focus-visible {
     outline: 3px solid #F26B1D;
     outline-offset: 3px;
 }
 
-/* 4. Mengatur lebar dan posisi konten */
+/* #container #lebar: mengatur lebar dan posisi konten */
 .container {
     max-width: 1440px;
     margin: 0 auto;
@@ -55,12 +58,12 @@ h1, h2, h3, h4 {
     .container { max-width: 1600px; }
 }
 
-/* 5. Mengatur warna teks tambahan */
+/* #teks-redup: mengatur warna teks tambahan */
 .muted {
     color: #5B6577;
 }
 
-/* 6. Mengatur warna setiap kategori produk */
+/* #warna-kategori #snack #makanan #minuman: mengatur warna setiap kategori produk */
 .cat-snack .card-image, .cat-snack .detail-img, .cat-snack .detail-image, .cat-snack .badge,
 .cat-snack.tilted-tag, .cat-snack.slide, .categories a.cat-snack {
     background: #FFE08A;
@@ -83,7 +86,7 @@ h1, h2, h3, h4 {
     background: #B5E0F7;
 }
 
-/* 7. Mengatur tampilan dan efek tombol */
+/* #tombol #hover: mengatur tampilan dan efek tombol */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -107,7 +110,7 @@ h1, h2, h3, h4 {
     transform: translateY(-2px);
 }
 
-/* 8. Mengatur variasi tombol */
+/* #tombol #variasi: mengatur variasi tombol */
 .btn.outline {
     background: transparent;
     color: #fff;
@@ -131,7 +134,7 @@ h1, h2, h3, h4 {
     font-size: 15px;
 }
 
-/* 9. Mengatur tampilan label harga */
+/* #label-harga: mengatur tampilan label harga */
 .price-tag {
     position: relative;
     display: inline-block;
@@ -165,7 +168,7 @@ h1, h2, h3, h4 {
     margin-top: -7px;
 }
 
-/* 10. Mengatur tampilan badge atau label */
+/* #badge: mengatur tampilan badge atau label */
 .badge {
     display: inline-block;
     background: #FFE08A;
@@ -176,14 +179,14 @@ h1, h2, h3, h4 {
     border-radius: 999px;
 }
 
-/* 11. Menyusun kartu produk menjadi empat kolom */
+/* #kartu-produk #grid #4-kolom: menyusun kartu produk menjadi empat kolom */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
 }
 
-/* 12. Mengatur tampilan dan efek kartu produk */
+/* #kartu-produk #hover: mengatur tampilan dan efek kartu produk */
 .card {
     display: flex;
     flex-direction: column;
@@ -198,7 +201,7 @@ h1, h2, h3, h4 {
     border-color: #1B2638;
 }
 
-/* 13. Mengatur ukuran dan posisi gambar produk */
+/* #kartu-produk #gambar: mengatur ukuran dan posisi gambar produk */
 .card-image {
     height: 170px;
     display: grid;
@@ -212,7 +215,7 @@ h1, h2, h3, h4 {
     object-fit: contain;
 }
 
-/* 14. Mengatur isi kartu produk */
+/* #kartu-produk #isi: mengatur isi kartu produk */
 .card-body {
     padding: 18px 20px 22px;
     display: flex;
@@ -224,6 +227,8 @@ h1, h2, h3, h4 {
 .card-body h3 {
     font-size: 20px;
 }
+
+/* #kartu-produk #harga: harga dan petunjuk "Lihat detail" di kartu, ditumpuk ke bawah (tampilan HP) */
 .card-price {
     display: flex;
     flex-direction: column;
@@ -233,12 +238,14 @@ h1, h2, h3, h4 {
     margin-top: auto;
 }
 
+/* #kartu-produk #petunjuk-detail: tulisan "Lihat detail" di kartu, tampil samar */
 .card-hint {
     font-size: 14px;
     font-weight: 700;
     opacity: .75;
 }
 
+/* #kartu-produk #hover #desktop-saja: di desktop harga dan petunjuk sejajar; petunjuk baru muncul saat kartu di-hover atau difokus keyboard */
 @media (hover: hover) and (min-width: 641px) {
     .card-price {
         flex-direction: row;
@@ -260,12 +267,13 @@ h1, h2, h3, h4 {
         transform: none;
     }
 }
-/* 15. Mengatur jarak antarbagian website */
+
+/* #section #jarak: mengatur jarak antarbagian website */
 .section {
     padding: 64px 0 0;
 }
 
-/* 16. Mengatur posisi judul dan tautan section */
+/* #section #judul: mengatur posisi judul dan tautan section */
 .section-title {
     display: flex;
     align-items: baseline;
@@ -283,7 +291,7 @@ h1, h2, h3, h4 {
     border-bottom: 2px solid currentColor;
 }
 
-/* 17. Mengatur tampilan ketika tidak ada data */
+/* #data-kosong: mengatur tampilan ketika tidak ada data */
 .empty {
     grid-column: 1 / -1;
     background: #fff;
@@ -299,7 +307,7 @@ h1, h2, h3, h4 {
     margin: 8px 0;
 }
 
-/* 18. Mengatur animasi kemunculan elemen */
+/* #animasi #muncul: mengatur animasi kemunculan elemen */
 .reveal {
     opacity: 0;
     transform: translateY(32px);
@@ -311,7 +319,7 @@ h1, h2, h3, h4 {
     transform: none;
 }
 
-/* 19. Mengurangi animasi sesuai preferensi pengguna */
+/* #kurangi-gerakan #aksesibilitas: mengurangi animasi sesuai preferensi pengguna */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

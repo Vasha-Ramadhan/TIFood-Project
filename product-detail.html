@@ -1,28 +1,42 @@
 <!DOCTYPE html>
+<!-- FILE product-detail.html  #detail-produk #produk-serupa -->
+<!-- Halaman detail satu produk; produknya dipilih lewat ?id=... di URL dan digambar oleh renderDetail(). -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Produk · TIFood</title>
+
+    <!-- #font #google-fonts: font Baloo 2 (judul) dan DM Sans (teks) dari Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <meta name="description" content="Detail produk, harga, dan info stok di stan TIFood.">
+
+    <!-- #css #urutan-muat: base.css (dasar) dimuat lebih dulu, responsive.css paling akhir supaya bisa menimpa aturan lain -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/detail.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+
+    <!-- #navbar #diisi-js: navbar dibuat oleh renderLayout() -->
     <header class="topbar" id="topbar"></header>
+
+    <!-- #detail-produk #diisi-js: gambar, info, tombol WhatsApp, dan produk serupa -->
     <main class="container">
         <div id="detail"></div>
     </main>
     
+    <!-- #footer #diisi-js: footer dibuat oleh renderLayout() -->
     <footer class="footer" id="footer"></footer>
 
+    <!-- #script #urutan-muat: data.js dimuat paling dulu karena dipakai oleh semua file JS di bawahnya -->
     <script src="js/data.js"></script>
     <script src="js/helpers.js"></script>
     <script src="js/layout.js"></script>
     <script src="js/product-detail.js"></script>
+
+    <!-- #script #jalankan-halaman: pasang navbar dan footer, gambar detail produk, lalu aktifkan animasi muncul -->
     <script>renderLayout("catalog"); renderDetail(); setupReveal(".detail, .section");</script>
 </body>
 </html>

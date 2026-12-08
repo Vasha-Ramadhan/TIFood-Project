@@ -1,231 +1,234 @@
-/* Mengatur tampilan website pada layar dengan lebar maksimal 1000px (tablet) */
+/* FILE responsive.css  #responsive #tablet #hp #semua-halaman */
+/* Penyesuaian tampilan untuk tablet (maks 1000px) dan HP (maks 640px). Dimuat paling akhir supaya bisa menimpa aturan lain. */
+
+/* #responsive #tablet #max-1000px: mengatur tampilan website pada layar dengan lebar maksimal 1000px (tablet) */
 @media (max-width: 1000px) {
 
-    /* Mengatur kartu produk menjadi dua kolom */
+    /* #kartu-produk #2-kolom: mengatur kartu produk menjadi dua kolom */
     .card-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Mengubah susunan bagian hero menjadi satu kolom */
+    /* #hero #1-kolom: mengubah susunan bagian hero menjadi satu kolom */
     .hero .container {
         grid-template-columns: 1fr;
         padding-bottom: 64px;
     }
 
-    /* Mengatur ukuran judul hero */
+    /* #hero #judul: mengatur ukuran judul hero */
     .hero h1 {
         font-size: 48px;
     }
 
-    /* Mengubah kategori, langkah, dan detail menjadi satu kolom */
+    /* #kategori #cara-beli #detail #1-kolom: mengubah kategori, langkah, dan detail menjadi satu kolom */
     .categories, .steps, .detail {
         grid-template-columns: 1fr;
     }
 
-    /* Mengatur tinggi minimum dan ukuran teks pada gambar detail */
+    /* #detail #gambar: mengatur tinggi minimum dan ukuran teks pada gambar detail */
     .detail-img, .detail-image {
         min-height: 360px;
         font-size: 160px;
     }
 
-    /* Mengatur susunan dan jarak konten slider */
+    /* #slider #susunan: mengatur susunan dan jarak konten slider */
     .slide {
         grid-template-columns: 1fr;
         padding: 32px 28px 56px;
         text-align: left;
     }
 
-    /* Memindahkan bagian produk ke posisi paling atas */
+    /* #slider #pita-produk #urutan-atas: memindahkan bagian produk ke posisi paling atas */
     .slide-products {
         order: -1;
     }
 
-    /* Mengatur ukuran judul pada teks slider */
+    /* #slider #judul: mengatur ukuran judul pada teks slider */
     .slide-text h2 {
         font-size: 32px;
     }
 
-    /* Menyembunyikan tombol panah slider */
+    /* #slider #panah #sembunyi: menyembunyikan tombol panah slider */
     .slide-arrow {
         display: none;
     }
 }
 
-/* Mengatur tampilan website pada layar smartphone dengan lebar maksimal 640px */
+/* #responsive #hp #max-640px: mengatur tampilan website pada layar smartphone dengan lebar maksimal 640px */
 @media (max-width: 640px) {
 
-    /* Mengatur ukuran teks utama website */
+    /* #teks-utama #ukuran: mengatur ukuran teks utama website */
     body {
         font-size: 16px;
     }
 
-    /* Mengatur jarak sisi kanan dan kiri container */
+    /* #container #jarak-sisi: mengatur jarak sisi kanan dan kiri container */
     .container {
         padding: 0 18px;
     }
 
-    /* Mengatur tinggi navigasi pada smartphone */
+    /* #navbar #tinggi: mengatur tinggi navigasi pada smartphone */
     .topbar .container {
         height: 64px;
     }
 
-    /* Mengatur tinggi logo */
+    /* #navbar #logo: mengatur tinggi logo */
     .logo {
         height: 38px;
     }
 
-    /* Mengatur jarak dan ukuran teks menu navigasi */
+    /* #navbar #menu: mengatur jarak dan ukuran teks menu navigasi */
     .topbar nav a {
         padding: 8px 12px;
         font-size: 15px;
     }
 
-    /* Mengatur posisi bagian filter di bawah navigasi */
+    /* #filter #posisi: mengatur posisi bagian filter di bawah navigasi */
     .filters {
         top: 64px;
     }
 
-    /* Mengatur jarak antar kartu produk */
+    /* #kartu-produk #jarak: mengatur jarak antar kartu produk */
     .card-grid {
         gap: 14px;
     }
 
-    /* Mengatur ukuran emoji pada label miring */
+    /* #hero #kartu-miring #emoji: mengatur ukuran emoji pada label miring */
     .tilted-tag .emoji {
         font-size: 54px;
     }
 
-    /* Mengatur jarak bagian atas, bawah, dan antar elemen hero */
+    /* #hero #jarak: mengatur jarak bagian atas, bawah, dan antar elemen hero */
     .hero .container {
         padding-top: 32px;
         padding-bottom: 44px;
         gap: 28px;
     }
 
-    /* Mengatur ukuran dan jarak judul hero */
+    /* #hero #judul: mengatur ukuran dan jarak judul hero */
     .hero h1 {
         font-size: 38px;
         margin: 16px 0 12px;
     }
 
-    /* Mengatur jarak tombol pada kolom pencarian hero */
+    /* #hero #pencarian #tombol: mengatur jarak tombol pada kolom pencarian hero */
     .hero-search .btn {
         padding: 0 22px;
     }
 
-    /* Mengatur jarak dan padding tampilan produk hero */
+    /* #hero #showcase #padding: mengatur jarak dan padding tampilan produk hero */
     .hero-showcase {
         gap: 20px 18px;
         padding: 4px 0 8px;
     }
 
-    /* Mengatur jarak bagian dalam label miring */
+    /* #hero #kartu-miring #padding: mengatur jarak bagian dalam label miring */
     .tilted-tag {
         padding: 14px;
     }
 
-    /* Mengatur ukuran dan jarak teks tebal pada label */
+    /* #hero #kartu-miring #teks: mengatur ukuran dan jarak teks tebal pada label */
     .tilted-tag b {
         font-size: 18px;
         margin: 2px 0 10px;
     }
 
-    /* Mengatur tinggi gambar emoji pada label */
+    /* #hero #kartu-miring #gambar: mengatur tinggi gambar emoji pada label */
     .tilted-tag .emoji img {
         height: 56px;
     }
 
-    /* Mengatur ukuran lingkaran dekorasi sebelum showcase */
+    /* #hero #dekorasi #before: mengatur ukuran lingkaran dekorasi sebelum showcase */
     .hero-showcase::before {
         width: 200px;
         height: 200px;
     }
 
-    /* Mengatur ukuran lingkaran dekorasi setelah showcase */
+    /* #hero #dekorasi #after: mengatur ukuran lingkaran dekorasi setelah showcase */
     .hero-showcase::after {
         width: 70px;
         height: 70px;
     }
 
-    /* Mengatur jarak atas dan sudut slider */
+    /* #slider #jarak #sudut: mengatur jarak atas dan sudut slider */
     .slider {
         margin-top: 20px;
         border-radius: 24px;
     }
 
-    /* Mengatur padding, tinggi minimum, dan jarak isi slider */
+    /* #slider #padding #tinggi: mengatur padding, tinggi minimum, dan jarak isi slider */
     .slide {
         padding: 24px 22px 52px;
         min-height: 0;
         gap: 10px;
     }
 
-    /* Mengatur jarak antar produk pada slider */
+    /* #slider #pita-produk #jarak: mengatur jarak antar produk pada slider */
     .slide-products {
         gap: 10px;
     }
 
-    /* Mengatur lebar dan padding kartu kecil */
+    /* #slider #kartu-mini #lebar: mengatur lebar dan padding kartu kecil */
     .mini-card {
         width: 108px;
         padding: 10px;
     }
 
-    /* Mengatur tinggi gambar pada kartu kecil */
+    /* #slider #kartu-mini #gambar: mengatur tinggi gambar pada kartu kecil */
     .mini-card img {
         height: 48px;
     }
 
-    /* Mengatur ukuran dan jarak judul slider */
+    /* #slider #judul: mengatur ukuran dan jarak judul slider */
     .slide-text h2 {
         font-size: 28px;
         margin-bottom: 8px;
     }
 
-    /* Mengatur ukuran dan jarak paragraf slider */
+    /* #slider #paragraf: mengatur ukuran dan jarak paragraf slider */
     .slide-text p {
         font-size: 16px;
         margin-bottom: 16px;
     }
 
-    /* Mengatur posisi titik navigasi slider */
+    /* #slider #titik: mengatur posisi titik navigasi slider */
     .slide-dots {
         bottom: 16px;
     }
 
-    /* Mengatur jarak atas setiap bagian section */
+    /* #section #jarak: mengatur jarak atas setiap bagian section */
     .section {
         padding-top: 44px;
     }
 
-    /* Mengatur jarak dan padding section berbentuk panel */
+    /* #section #panel: mengatur jarak dan padding section berbentuk panel */
     .section.panel {
         margin-top: 40px;
         padding: 22px 16px;
     }
 
-    /* Mengatur jarak bawah judul section */
+    /* #section #judul #jarak: mengatur jarak bawah judul section */
     .section-title {
         margin-bottom: 16px;
     }
 
-    /* Mengatur ukuran judul section */
+    /* #section #judul #ukuran: mengatur ukuran judul section */
     .section-title h2 {
         font-size: 26px;
     }
 
-    /* Mengatur padding dan sudut kotak duty */
+    /* #piket #kartu-jaga: mengatur padding dan sudut kotak duty */
     .duty {
         padding: 22px 20px;
         border-radius: 24px;
     }
 
-    /* Mengatur ukuran judul pada bagian duty */
+    /* #piket #judul: mengatur ukuran judul pada bagian duty */
     .duty h2 {
         font-size: 22px;
     }
 
-    /* Mengatur tampilan teks tebal pada judul duty */
+    /* #piket #teks-tebal: mengatur tampilan teks tebal pada judul duty */
     .duty h2 b {
         display: block;
         width: fit-content;
@@ -233,83 +236,83 @@
         padding: 2px 14px;
     }
 
-    /* Mengatur jarak antar kategori */
+    /* #kategori #jarak: mengatur jarak antar kategori */
     .categories {
         gap: 20px;
     }
 
-    /* Mengatur padding, jarak, dan sudut tombol kategori */
+    /* #kategori #kartu: mengatur padding, jarak, dan sudut tombol kategori */
     .categories a {
         padding: 16px;
         gap: 16px;
         border-radius: 22px;
     }
 
-    /* Mengatur jarak bagian dalam kotak kategori */
+    /* #kategori #kotak-info: mengatur jarak bagian dalam kotak kategori */
     .cat-box {
         padding: 14px;
     }
 
-    /* Mengatur tinggi item slider kategori */
+    /* #kategori #slider-gambar: mengatur tinggi item slider kategori */
     .cat-slide-item {
         height: 120px;
     }
 
-    /* Mengatur ukuran judul kategori */
+    /* #kategori #judul: mengatur ukuran judul kategori */
     .categories h3 {
         font-size: 24px;
     }
 
-    /* Mengatur lebar dan tinggi tombol kategori */
+    /* #kategori #tombol-panah: mengatur lebar dan tinggi tombol kategori */
     .cat-go {
         width: 42px;
         height: 42px;
     }
 
-    /* Mengatur jarak antar langkah */
+    /* #cara-beli #jarak: mengatur jarak antar langkah */
     .steps {
         gap: 12px;
     }
 
-    /* Mengatur padding dan sudut setiap kotak langkah */
+    /* #cara-beli #kotak: mengatur padding dan sudut setiap kotak langkah */
     .steps > a {
         padding: 20px;
         border-radius: 20px;
     }
 
-    /* Mengatur ukuran angka pada bagian langkah */
+    /* #cara-beli #angka: mengatur ukuran angka pada bagian langkah */
     .steps .num {
         font-size: 36px;
     }
 
-    /* Mengatur ukuran judul pada bagian langkah */
+    /* #cara-beli #judul: mengatur ukuran judul pada bagian langkah */
     .steps h3 {
         font-size: 21px;
     }
 
-    /* Mengatur lebar minimum dan ukuran teks tabel jadwal */
+    /* #jadwal-piket #tabel: mengatur lebar minimum dan ukuran teks tabel jadwal */
     table.schedule {
         min-width: 560px;
         font-size: 14px;
     }
 
-    /* Mengatur lebar kolom jam pada tabel */
+    /* #jadwal-piket #kolom-jam: mengatur lebar kolom jam pada tabel */
     .schedule col.hour-col {
         width: 112px;
     }
 
-    /* Mengatur ukuran teks dan padding judul tabel */
+    /* #jadwal-piket #judul-kolom: mengatur ukuran teks dan padding judul tabel */
     .schedule th {
         font-size: 16px;
         padding: 12px 8px;
     }
 
-    /* Mengatur padding isi tabel jadwal */
+    /* #jadwal-piket #isi-tabel: mengatur padding isi tabel jadwal */
     .schedule td {
         padding: 11px 8px;
     }
 
-    /* Membuat kolom pertama tabel tetap pada posisinya saat digulir */
+    /* #jadwal-piket #kolom-sticky: membuat kolom pertama tabel tetap pada posisinya saat digulir */
     .schedule th:first-child, .schedule td:first-child {
         position: sticky;
         left: 0;
@@ -317,34 +320,34 @@
         padding-left: 12px;
     }
 
-    /* Memberikan warna latar pada kolom pertama tabel */
+    /* #jadwal-piket #kolom-jam #warna: memberikan warna latar pada kolom pertama tabel */
     .schedule td:first-child {
         background: #F7F9FC;
     }
 
-    /* Mengatur padding, sudut, dan jarak atas bagian CTA */
+    /* #cta #kotak: mengatur padding, sudut, dan jarak atas bagian CTA */
     .cta {
         padding: 28px 22px;
         border-radius: 26px;
         margin-top: 44px;
     }
 
-    /* Mengatur ukuran judul CTA */
+    /* #cta #judul: mengatur ukuran judul CTA */
     .cta h2 {
         font-size: 26px;
     }
 
-    /* Mengatur padding bagian kepala halaman */
+    /* #header-halaman #padding: mengatur padding bagian kepala halaman */
     .page-head {
         padding: 20px 0 22px;
     }
 
-    /* Mengatur ukuran judul halaman */
+    /* #header-halaman #judul: mengatur ukuran judul halaman */
     .page-head h1 {
         font-size: 32px;
     }
 
-    /* Mengatur ukuran dan posisi dekorasi sebelum kepala halaman */
+    /* #header-halaman #dekorasi #before: mengatur ukuran dan posisi dekorasi sebelum kepala halaman */
     .page-head::before {
         width: 110px;
         height: 110px;
@@ -352,107 +355,107 @@
         top: -40px;
     }
 
-    /* Menyembunyikan dekorasi setelah kepala halaman */
+    /* #header-halaman #dekorasi #after #sembunyi: menyembunyikan dekorasi setelah kepala halaman */
     .page-head::after {
         display: none;
     }
 
-    /* Mengatur tinggi dan padding kotak pencarian */
+    /* #pencarian #kotak: mengatur tinggi dan padding kotak pencarian */
     .search-box {
         height: 48px;
         padding: 0 18px;
     }
 
-    /* Mengatur ukuran teks pada input pencarian */
+    /* #pencarian #input: mengatur ukuran teks pada input pencarian */
     .search-box input {
         font-size: 16px;
     }
 
-    /* Mengatur padding dan jarak bagian filter */
+    /* #filter #padding: mengatur padding dan jarak bagian filter */
     .filters {
         padding: 14px 0 12px;
         gap: 10px;
     }
 
-    /* Mengatur jarak antar pilihan filter */
+    /* #filter #jarak: mengatur jarak antar pilihan filter */
     .options {
         gap: 6px;
     }
 
-    /* Mengatur padding dan ukuran teks tombol pilihan filter */
+    /* #filter #tombol-kategori: mengatur padding dan ukuran teks tombol pilihan filter */
     .options button {
         padding: 6px 12px;
         font-size: 14px;
     }
 
-    /* Mengatur padding dan ukuran teks pilihan pengurutan */
+    /* #urutan #dropdown: mengatur padding dan ukuran teks pilihan pengurutan */
     .sort select {
         padding: 8px 44px 8px 16px;
         font-size: 15px;
     }
 
-    /* Mengatur sudut kartu produk */
+    /* #kartu-produk #sudut: mengatur sudut kartu produk */
     .card {
         border-radius: 20px;
     }
 
-    /* Mengatur tinggi dan ukuran teks pada gambar kartu produk */
+    /* #kartu-produk #gambar: mengatur tinggi dan ukuran teks pada gambar kartu produk */
     .card-image {
         height: 120px;
         font-size: 52px;
     }
 
-    /* Mengatur tinggi gambar produk */
+    /* #kartu-produk #gambar #tinggi: mengatur tinggi gambar produk */
     .card-image img {
         height: 100px;
     }
 
-    /* Mengatur padding dan jarak isi kartu produk */
+    /* #kartu-produk #isi: mengatur padding dan jarak isi kartu produk */
     .card-body {
         padding: 12px 12px 14px;
         gap: 8px;
     }
 
-    /* Mengatur ukuran judul kartu produk */
+    /* #kartu-produk #judul: mengatur ukuran judul kartu produk */
     .card-body h3 {
         font-size: 17px;
     }
 
-    /* Mengatur ukuran teks dan padding badge */
+    /* #badge: mengatur ukuran teks dan padding badge */
     .badge {
         font-size: 12px;
         padding: 2px 12px;
     }
 
-    /* Mengatur ukuran teks dan padding label harga */
+    /* #label-harga: mengatur ukuran teks dan padding label harga */
     .price-tag {
         font-size: 15px;
         padding: 7px 12px 7px 24px;
     }
 
-    /* Mengatur jarak dan padding tombol kembali */
+    /* #tombol-kembali: mengatur jarak dan padding tombol kembali */
     .back-link {
         margin: 18px 0 14px;
         padding: 7px 18px;
     }
 
-    /* Mengatur jarak antar elemen detail produk */
+    /* #detail #jarak: mengatur jarak antar elemen detail produk */
     .detail {
         gap: 16px;
     }
 
-    /* Mengatur tinggi minimum dan sudut gambar detail */
+    /* #detail #gambar: mengatur tinggi minimum dan sudut gambar detail */
     .detail-img, .detail-image {
         min-height: 280px;
         border-radius: 28px;
     }
 
-    /* Mengatur tinggi maksimal gambar pada detail produk */
+    /* #detail #gambar #tinggi-maks: mengatur tinggi maksimal gambar pada detail produk */
     .detail-img img, .detail-image img {
         max-height: 220px;
     }
 
-    /* Mengatur posisi dan ukuran label harga pada gambar detail */
+    /* #detail #label-harga: mengatur posisi dan ukuran label harga pada gambar detail */
     .detail-img .price-tag, .detail-image .price-tag {
         left: 18px;
         bottom: 18px;
@@ -460,40 +463,40 @@
         padding: 11px 20px 11px 36px;
     }
 
-    /* Mengatur padding dan sudut bagian informasi detail */
+    /* #detail #info: mengatur padding dan sudut bagian informasi detail */
     .detail-body {
         padding: 24px 22px;
         border-radius: 28px;
     }
 
-    /* Mengatur ukuran judul utama detail produk */
+    /* #detail #judul: mengatur ukuran judul utama detail produk */
     .detail-body h1 {
         font-size: 32px;
     }
 
-    /* Mengatur ukuran dan jarak judul kedua detail produk */
+    /* #detail #subjudul: mengatur ukuran dan jarak judul kedua detail produk */
     .detail-body h2 {
         font-size: 20px;
         margin-top: 16px;
     }
 
-    /* Mengatur ukuran teks daftar spesifikasi produk */
+    /* #detail #spesifikasi: mengatur ukuran teks daftar spesifikasi produk */
     .specs li {
         font-size: 16px;
     }
 
-    /* Membuat tombol detail produk memenuhi lebar kontainer */
+    /* #detail #tombol #lebar-penuh: membuat tombol detail produk memenuhi lebar kontainer */
     .detail-body .btn {
         width: 100%;
     }
 
-    /* Mengatur jarak atas dan sudut bagian footer */
+    /* #footer #jarak #sudut: mengatur jarak atas dan sudut bagian footer */
     .footer {
         margin-top: 48px;
         border-radius: 32px 32px 0 0;
     }
 
-    /* Mengubah susunan footer menjadi satu kolom */
+    /* #footer #1-kolom: mengubah susunan footer menjadi satu kolom */
     .footer-body {
         grid-template-columns: 1fr;
         padding-top: 36px;
@@ -502,10 +505,10 @@
     }
 }
 
-/* Mengatur tampilan langkah dan lokasi pada layar maksimal 1000px */
+/* #responsive #tablet #max-1000px #cara-beli #lokasi: mengatur tampilan langkah dan lokasi pada layar maksimal 1000px */
 @media (max-width: 1000px) {
 
-    /* Mengubah tanda panah antar langkah menjadi mengarah ke bawah */
+    /* #cara-beli #panah #ke-bawah: mengubah tanda panah antar langkah menjadi mengarah ke bawah */
     .steps > a:not(:last-child)::after {
         content: "↓";
         right: auto;
@@ -515,15 +518,17 @@
         transform: translateX(-50%);
     }
 
-    /* Mengatur jarak antar langkah */
+    /* #cara-beli #jarak: mengatur jarak antar langkah */
     .steps {
         gap: 28px;
     }
 
-    /* Mengubah susunan bagian lokasi menjadi satu kolom */
+    /* #lokasi #1-kolom: mengubah susunan bagian lokasi menjadi satu kolom */
     .location {
         grid-template-columns: 1fr;
     }
+
+    /* #foto-stan #1-kolom: di tablet teks dan foto ditumpuk, foto landscape 16:9 */
     .location-photo {
         grid-template-columns: 1fr;
     }
@@ -540,68 +545,70 @@
         font-size: 24px;
     }
 
-    /* Mengatur tinggi minimum tampilan peta lokasi */
+    /* #lokasi #peta #tinggi: mengatur tinggi minimum tampilan peta lokasi */
     .location-map {
         min-height: 280px;
     }
 }
 
-/* Mengatur penyesuaian tambahan pada layar smartphone maksimal 640px */
+/* #responsive #hp #max-640px #tambahan: mengatur penyesuaian tambahan pada layar smartphone maksimal 640px */
 @media (max-width: 640px) {
 
-    /* Mengatur padding dan ukuran teks menu navigasi */
+    /* #navbar #menu: mengatur padding dan ukuran teks menu navigasi */
     .topbar nav a {
         padding: 8px 10px;
         font-size: 14px;
     }
 
-    /* Mengatur padding bagian duty */
+    /* #piket #padding: mengatur padding bagian duty */
     .duty {
         padding: 18px 20px;
     }
 
-    /* Membuat tombol duty memenuhi lebar kontainer */
+    /* #piket #tombol #lebar-penuh: membuat tombol duty memenuhi lebar kontainer */
     .duty .btn {
         width: 100%;
     }
 
-    /* Mengatur padding, lebar, dan sudut tampilan modal */
+    /* #popup #ukuran: mengatur padding, lebar, dan sudut tampilan modal */
     .modal {
         padding: 20px 16px;
         width: calc(100% - 20px);
         border-radius: 24px;
     }
 
-    /* Mengatur ukuran judul pada modal */
+    /* #popup #judul: mengatur ukuran judul pada modal */
     .modal-head h2 {
         font-size: 22px;
     }
 
-    /* Mengubah susunan informasi jadwal menjadi satu kolom */
+    /* #popup #info-tempat-piket #1-kolom: mengubah susunan informasi jadwal menjadi satu kolom */
     .schedule-place {
         grid-template-columns: 1fr;
         padding: 16px;
     }
 
-    /* Mengatur posisi paragraf pada informasi jadwal */
+    /* #popup #info-tempat-piket #paragraf: mengatur posisi paragraf pada informasi jadwal */
     .schedule-place p {
         grid-column: auto;
     }
 
-    /* Mengatur posisi tombol pada informasi jadwal */
+    /* #popup #info-tempat-piket #tombol: mengatur posisi tombol pada informasi jadwal */
     .schedule-place .btn {
         justify-self: start;
     }
 
-    /* Mengatur padding bagian informasi lokasi */
+    /* #lokasi #info #padding: mengatur padding bagian informasi lokasi */
     .location-info {
         padding: 22px 20px;
     }
 
-    /* Mengatur ukuran judul informasi lokasi */
+    /* #lokasi #judul: mengatur ukuran judul informasi lokasi */
     .location-info h3 {
         font-size: 24px;
     }
+
+    /* #foto-stan #ukuran-hp: penegasan untuk HP, foto tetap landscape 16:9 dan padding teks lebih kecil */
     .location-photo {
     grid-template-columns: 1fr;
     }
@@ -617,7 +624,8 @@
     .location-photo-text h3 {
         font-size: 24px;
     }
-    /* Mengatur ukuran teks pada informasi singkat */
+
+    /* #lokasi #daftar-fakta: mengatur ukuran teks pada informasi singkat */
     .quick-chips {
         font-size: 14px;
     }

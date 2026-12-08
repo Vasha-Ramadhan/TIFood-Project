@@ -1,20 +1,30 @@
 <!DOCTYPE html>
+<!-- FILE catalog.html  #katalog #pencarian #filter #urutan -->
+<!-- Halaman katalog. Daftar produk digambar oleh renderCatalog() di js/catalog.js. -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Katalog Produk · TIFood</title>
+
+    <!-- #font #google-fonts: font Baloo 2 (judul) dan DM Sans (teks) dari Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <meta name="description" content="Katalog lengkap snack, makanan, dan minuman di stan TIFood beserta harganya.">
+
+    <!-- #css #urutan-muat: base.css (dasar) dimuat lebih dulu, responsive.css paling akhir supaya bisa menimpa aturan lain -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/catalog.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+
+    <!-- #navbar #diisi-js: navbar dibuat oleh renderLayout() -->
     <header class="topbar" id="topbar"></header>
 
     <main>
+
+        <!-- #header-halaman #judul #pencarian #riwayat: judul, kotak pencarian, dan riwayat pencarian (diisi JS) -->
         <section class="page-head">
             <div class="container">
                 <h1>Katalog produk</h1>
@@ -24,6 +34,8 @@
             </div>
         </section>
         <div class="container">
+
+            <!-- #filter #kategori #urutan: tombol kategori (dibuat JS) dan menu urutan harga/nama -->
             <div class="filters">
                 <div class="options" id="category-buttons"></div>
                 <div class="sort">
@@ -34,18 +46,25 @@
                     </select>
                 </div>
             </div>
+
+            <!-- #jumlah-hasil #diisi-js: tulisan "Menampilkan N produk" -->
             <p class="result-count" id="result-count"></p>
 
+            <!-- #daftar-produk #diisi-js: kartu produk hasil pencarian dan filter -->
             <div class="card-grid" id="card-grid"></div>
         </div>
     </main>
 
+    <!-- #footer #diisi-js: footer dibuat oleh renderLayout() -->
     <footer class="footer" id="footer"></footer>
 
+    <!-- #script #urutan-muat: data.js dimuat paling dulu karena dipakai oleh semua file JS di bawahnya -->
     <script src="js/data.js"></script>
     <script src="js/helpers.js"></script>
     <script src="js/layout.js"></script>
     <script src="js/catalog.js"></script>
+
+    <!-- #script #jalankan-halaman: pasang navbar dan footer, gambar katalog, lalu aktifkan animasi muncul pada kartu -->
     <script>renderLayout("catalog"); renderCatalog(); setupReveal(".card");</script>
 </body>
 </html>

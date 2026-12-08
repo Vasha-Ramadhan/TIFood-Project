@@ -1,4 +1,7 @@
-/* 1. Mengatur tampilan header halaman */
+/* FILE catalog.css  #katalog #pencarian #filter #riwayat */
+/* Gaya khusus halaman katalog (catalog.html). */
+
+/* #header-halaman: mengatur tampilan header halaman */
 .page-head {
     background: #1B2638;
     color: #fff;
@@ -8,7 +11,7 @@
     overflow: hidden;
 }
 
-/* 2. Membuat dekorasi lingkaran pada header */
+/* #header-halaman #dekorasi: membuat dekorasi lingkaran pada header */
 .page-head::before, .page-head::after {
     content: "";
     position: absolute;
@@ -30,13 +33,13 @@
     bottom: -40px;
 }
 
-/* 3. Mengatur posisi konten header */
+/* #header-halaman #posisi: mengatur posisi konten header */
 .page-head .container {
     position: relative;
     z-index: 1;
 }
 
-/* 4. Mengatur judul dan deskripsi header */
+/* #header-halaman #judul: mengatur judul dan deskripsi header */
 .page-head h1 {
     font-size: 38px;
     letter-spacing: -.5px;
@@ -47,7 +50,7 @@
     margin: 4px 0 16px;
 }
 
-/* 5. Mengatur tampilan kolom pencarian */
+/* #pencarian #kotak: mengatur tampilan kolom pencarian */
 .search-box {
     display: flex;
     align-items: center;
@@ -68,7 +71,7 @@
     font-size: 18px;
 }
 
-/* 6. Mengatur tampilan area filter produk */
+/* #filter #area: mengatur tampilan area filter produk */
 .filters {
     position: static;
     top: 76px;
@@ -82,7 +85,7 @@
     justify-content: space-between;
 }
 
-/* 7. Mengatur tombol pilihan filter */
+/* #filter #tombol-kategori: mengatur tombol pilihan filter */
 .options {
     display: flex;
     flex-wrap: wrap;
@@ -104,7 +107,7 @@
     color: #fff;
 }
 
-/* 8. Mengatur pilihan pengurutan produk */
+/* #urutan #dropdown: mengatur pilihan pengurutan produk */
 .sort select {
   -webkit-appearance: none;
   appearance: none;
@@ -116,13 +119,13 @@
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%231B2638' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 20px center;
 }
 
-/* 9. Mengatur tampilan jumlah hasil pencarian */
+/* #jumlah-hasil: mengatur tampilan jumlah hasil pencarian */
 .result-count {
     color: #5B6577;
     margin: 4px 0 20px;
 }
 
-/* 10. Mengatur tampilan riwayat pencarian */
+/* #riwayat: mengatur tampilan riwayat pencarian */
 .search-history {
     display: flex;
     flex-wrap: wrap;
@@ -139,7 +142,7 @@
     display: none;
 }
 
-/* 11. Mengatur tombol riwayat pencarian */
+/* #riwayat #chip: mengatur tombol riwayat pencarian */
 .history-chip {
     background: #fff;
     color: #1B2638;
@@ -155,7 +158,7 @@
     color: #1B2638;
 }
 
-/* 12. Mengatur tombol hapus riwayat pencarian */
+/* #riwayat #hapus: mengatur tombol hapus riwayat pencarian */
 .history-clear {
     background: none;
     border: 0;
